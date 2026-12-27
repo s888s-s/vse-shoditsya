@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'; media-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src-elem 'unsafe-inline'; script-src-attr 'none'; worker-src blob:">
 <title>Всё сходится — конструктор календарей</title>
 <meta name="description" content="Создавайте календари на любой год. Превращайте формулы в рисунки, оформляйте обложку и недели, скачивайте готовые постеры.">
 <meta name="referrer" content="no-referrer">
@@ -412,8 +413,7 @@ body:has(#welcome[open]){overflow:hidden}
 #welcome::backdrop{background:#fafafa}
 #welcome .intro{margin:0;display:grid;grid-template-columns:52fr 48fr;min-height:100%;align-items:center}
 .introCopy{padding:clamp(36px,6vh,85px) 0;width:min(78%,570px);justify-self:center}
-.kicker{display:flex;align-items:center;gap:14px;color:var(--blue);font:500 clamp(11px,.94vw,14px)/1.25 var(--mono);letter-spacing:.045em;text-transform:uppercase}
-.kicker svg{width:46px;height:30px}
+.kicker{color:var(--blue);font:500 clamp(12px,.94vw,14px)/1.25 var(--mono);letter-spacing:.045em;text-transform:uppercase}
 #welcomeTitle{font:700 clamp(50px,5.65vw,86px)/1.05 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.074em;margin:clamp(25px,4.6vh,55px) 0 22px}
 #welcome .lede{font-size:clamp(19px,1.64vw,25px);line-height:1.27;letter-spacing:-.036em;margin:0;color:var(--ink);max-width:24em}
 #welcome .introBody{font-size:clamp(15px,1.14vw,18px);line-height:1.46;margin:16px 0 0;max-width:30em;color:#545458}
@@ -434,7 +434,7 @@ body:has(#welcome[open]){overflow:hidden}
 #welcome .introNote p{font-size:13px;color:#626266;line-height:1.45;margin:0 0 6px}
 .showcase{background:#e5e5e6;display:grid;place-items:center;align-self:stretch;padding:32px 0}
 .sample{width:min(76%,52dvh,540px)}
-#poster{display:block;width:100%;aspect-ratio:300/430;object-fit:contain;background:white;box-shadow:0 15px 28px -12px #0004,0 2px 6px #0001}
+#poster{display:block;width:100%;aspect-ratio:300/430;object-fit:cover;box-shadow:0 15px 28px -12px #0004,0 2px 6px #0001}
 .sampleBar{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:26px}
 .sampleBar>span{display:flex;align-items:center;justify-content:center;gap:14px}
 .sampleBar strong{font-weight:500;font-size:16px;letter-spacing:-.025em}
@@ -450,7 +450,7 @@ body:has(#welcome[open]){overflow:hidden}
  #welcome .intro{display:flex;flex-direction:column;align-items:stretch}
  .introCopy{width:min(90%,540px);margin:0 auto;padding:27px 0 18px;display:contents}
  .introCopy>*{width:min(89%,525px);margin-inline:auto!important}
- .kicker{order:1;margin-top:23px;font-size:10px;gap:10px}.kicker svg{width:34px;height:24px}
+ .kicker{order:1;margin-top:28px;font-size:11px}
  #welcomeTitle{order:2;font-size:clamp(38px,11.6vw,60px);margin-top:15px;margin-bottom:9px}
  #welcome .lede{order:3;max-width:525px;font-size:clamp(17px,4.15vw,21px);margin-bottom:20px}
  .showcase{order:4;padding:16px 0;flex:1}
@@ -475,11 +475,11 @@ body.view .bar{display:none}
 @media(max-width:760px){body.view main{display:grid}body.view #stage{height:100dvh;min-height:0}#welcomeForm label{margin-top:0}}
 @media(max-width:520px){#meta{font-size:10px}#about{white-space:nowrap}}
 </style></head>
-<body>
+<body spellcheck="false">
 <dialog id="welcome" aria-labelledby="welcomeTitle">
  <div class="intro">
   <div class="introCopy">
-   <div class="kicker"><svg viewBox="0 0 54 32" aria-hidden="true"><path d="M1 10Q14 -5 27 10T53 10M1 17Q14 2 27 17T53 17M1 24Q14 9 27 24T53 24" fill="none" stroke="currentColor" stroke-width="3.5"/></svg>Конструктор календарей</div>
+   <div class="kicker">Конструктор календарей</div>
    <h2 id="welcomeTitle">Всё сходится</h2>
    <p class="lede">Превратите математические функции в календарь. Каждая неделя — отдельный постер.</p>
    <p class="introBody">Выберите шаблон или введите свою формулу. Настройте рисунок, цвета и шрифты, добавьте обложку с названием.</p>
@@ -496,7 +496,7 @@ body.view .bar{display:none}
   </div>
   <div class="showcase">
    <div class="sample">
-    <img id="poster" alt="Пример календаря">
+    <img id="poster" alt="Графика для календаря">
     <div class="sampleBar">
      <button type="button" id="samplePrev" data-icon="prev" title="Предыдущий шаблон"></button>
      <span aria-live="polite"><small id="sampleIndex"></small><strong id="sampleTitle"></strong></span>
@@ -3200,12 +3200,31 @@ function queueTemplates(){
   }
  },120)
 }
+// Opening gallery. The editor keeps its own original six template presets.
+const gallery=[
+ [9,'spectral',{density:35,a:1.25,phase:.5},['#e2ecff','#2345ef','#aac7ff','#f3f6ff','#365af2']],
+ [70,'ripple',{density:67,width:1.65,a:1.6},['#eeeaff','#4c17c3','#ffdffa','#fd9240','#9e55e9']],
+ [72,'dots',{density:46,width:1.27,a:2,b:3,phase:.95,gradient:false,colorMode:1},['#ffdbf1','#ff518e','#9e43aa','#ffdaaa','#dc241b']],
+ [70,'prism',{density:26,width:1.6,gradDir:'alternate'},['#f7f7bc','#0c8466','#bbf35e','#f7fee3','#ef5c49']],
+ [77,'mesh',{density:54,a:5,b:3,width:1.25,layers:10,spread:40,scale:116,gradient:false,colorMode:2},['#fff3ea','#163ff6','#fa4e1c','#130028','#fffd9d']],
+ [66,'score',{density:16,width:1.05,gap:9,gradient:false,colorMode:2},['#fbf5e3','#fb4a3c','#fdad14','#29865a','#9bf4f2']]
+];
+function chooseSample(t){
+ const [modelIndex,style,settings,inks]=gallery[t];
+ doc=newDoc(t);
+ resetBase();
+ valsInto({preset:modelIndex,style,gradient:true,gradDir:'x',colorMode:4,a:2.2,b:2.7,width:1.1,phase:1.15,...settings});
+ colors=inks.slice();palIndex=-1;syncColors();
+ showSample()
+}
 function showSample(){
  const i=doc.template;
  $('sampleIndex').textContent=pad(i+1)+' / '+pad(templates.length);
- $('sampleTitle').textContent=templates[i];$('poster').alt='Январь '+calendarYear+' · шаблон «'+templates[i]+'»';
+ $('sampleTitle').textContent=templates[i];$('poster').alt='Графика «'+templates[i]+'» — '+model().name;
+ const {art,W,H}=build('art',true);
+ const image='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'">'+art+'</svg>';
  if(welcomeURL)URL.revokeObjectURL(welcomeURL);
- welcomeURL=URL.createObjectURL(svgBlob(sheetSVG(getState())));
+ welcomeURL=URL.createObjectURL(svgBlob(image));
  $('poster').src=welcomeURL;
  $('introYearDown').disabled=calendarYear===1;$('introYearUp').disabled=calendarYear===9999;
  $('welcomeError').textContent=''
@@ -3221,7 +3240,7 @@ function showWelcome(){
  $('introYear').oninput=e=>{if(e.target.value.length===4)chooseYear(+e.target.value)};
  for(const step of [-1,1])$(step===-1?'samplePrev':'sampleNext').onclick=()=>{
   const t=mod(doc.template+step,templates.length);
-  doc=newDoc(t);artPreset(presets[t]);showSample()
+  chooseSample(t)
  };
  $('welcomeForm').onsubmit=e=>{e.preventDefault();chooseYear(+$('introYear').value);finishWelcome()};
  $('openIntro').onclick=()=>$('file').click();
@@ -3230,7 +3249,7 @@ function showWelcome(){
   if(e.target.tagName==='INPUT')return;
   if(['ArrowLeft','ArrowRight'].includes(e.key))$(e.key==='ArrowLeft'?'samplePrev':'sampleNext').click()
  };
- intro.showModal();showSample();
+ intro.showModal();chooseSample(0);
  $('begin').focus({preventScroll:true});intro.scrollTop=0
 }
 function finishWelcome(){
