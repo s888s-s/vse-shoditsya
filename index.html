@@ -112,8 +112,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 #inspector .group{gap:2px}#inspector .group button{flex:1;font-size:11px;min-width:0;padding:4px 2px}
 #inspector .group button.active{background:#242424;color:#fff}
 #inspector .group button:first-child{flex:1.32}
-#inspector .daily{background:#eee;border-radius:6px;padding:2px}
-#inspector .daily+label{margin-top:11px}#inspector .check{margin-top:11px}
+#inspector .check{margin-top:11px}
 #inspector .selectFont{font-size:15px;height:36px}
 #inspector .tiny{padding:4px 8px;min-height:24px;font-size:11px}
 #inspector .slim{padding-bottom:7px}
@@ -474,6 +473,77 @@ body:has(#welcome[open]){overflow:hidden}
 body.view .bar{display:none}
 @media(max-width:760px){body.view main{display:grid}body.view #stage{height:100dvh;min-height:0}#welcomeForm label{margin-top:0}}
 @media(max-width:520px){#meta{font-size:10px}#about{white-space:nowrap}}
+#scope{flex:none;padding:10px 17px 11px;border-bottom:1px solid var(--hair)}
+#scope .inline{font-size:12px;gap:3px;color:var(--ink)}
+#scope .spread label{font-weight:550;white-space:nowrap}
+#scope .spread+label,#scope label+label{margin-top:8px}
+#scopeCount{white-space:nowrap;font:11px var(--mono);color:#616166}
+#scope.wideEdit{background:#e9efff;border-bottom-color:#c9d6f9}
+#scope.wideEdit #scopeCount,#scope.wideEdit .spread label{color:#204eb1}
+#scope input{accent-color:#285bcb}
+#scopeNote{margin:6px 0 0;color:#845022;line-height:1.35;font-size:11px}
+#scopeNote:empty,#dayPick:empty{display:none}
+#dayPick{display:flex;gap:1px;border-radius:6px;padding:2px;background:#ededee;margin:0 0 10px}
+.wideEdit #dayPick{background:#d9e2f7}
+#dayPick button{flex:1;font-size:11px;border:none;background:transparent;min-width:0;min-height:27px;padding:3px 0;border-radius:5px}
+#dayPick button:first-child{flex:1.6;font-weight:600}
+#dayPick button:hover{background:#0001}
+#dayPick button[aria-pressed=true]{background:#242424;color:white}
+.wideEdit #dayPick button[aria-pressed=true]{background:#2757bf}
+#inspector .colorField{align-self:start;margin-top:7px;color:#57575b;font-size:12px}
+#inspector .inkSamples{display:flex;gap:4px;margin-top:5px;max-width:175px}
+#inspector .inkSamples button{flex:1;min-width:0;min-height:19px;padding:0;border:1px solid #0002;border-radius:4px}
+#inspector .inkSamples button[aria-pressed=true]{outline:1.5px solid #343437;outline-offset:1px}
+#inspector .inkSamples button:hover{outline:1.5px solid var(--blue);outline-offset:1px}
+#inspector [data-mixed]{color:#73747a;font-family:inherit}
+#inspector input[data-mixed]::placeholder{text-transform:none;opacity:1;color:#74757a}
+#inspector .captionNote{font-size:11px;color:#315792;margin-top:5px}
+#inspector .scopeVisible{padding-block:10px}
+#inspector .scopeVisible .check,#inspector section>.check:first-child{margin-top:0}
+@media(max-width:1180px){#scope{padding-inline:14px}}
+@media(min-width:761px) and (max-width:965px){#scope{display:flex;flex-wrap:wrap;align-items:center;gap:9px 20px}#dayPick{width:285px;margin:0}#scope .spread+label,#scope label+label{margin:0}}
+@media(pointer:coarse){#inspector .inkSamples button{min-height:26px}}
+#art [data-mini-date]{cursor:pointer;vector-effect:non-scaling-stroke}
+#art [data-mini-date]:hover,#art .pickedDate{stroke:#135cf2;stroke-width:1.35;filter:drop-shadow(0 0 .6px white)}
+#inspector [data-panel="miniDates"]{padding-top:12px}
+#inspector .monthTools{margin:12px 0 7px}
+#inspector .monthTools strong{font-size:12px;white-space:nowrap}
+#inspector .monthTools strong:first-letter{text-transform:uppercase}
+#inspector .monthTools>div{display:flex;gap:3px}
+#inspector [data-mini-action],#inspector .alignFooter{min-height:25px;font-size:11px;padding:4px 6px}
+#inspector .alignFooter{width:100%}
+#miniDateGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px 2px;text-align:center;max-width:340px}
+#miniDateGrid>span{font:10px var(--mono);color:#717174;text-transform:uppercase;margin-bottom:1px}
+#miniDateGrid button{font:12px/1 var(--mono);height:28px;min-height:0;padding:0;border:1px solid #0001;border-radius:5px;background:#fff;position:relative}
+#miniDateGrid button span{display:grid;place-items:center;color:var(--day-color);background:var(--day-bg);width:23px;height:23px}
+#miniDateGrid button span.strip{width:100%}
+#miniDateGrid button span.circle{border-radius:50%}
+#miniDateGrid button:hover{border-color:#5282d7}
+#miniDateGrid button[aria-pressed=true]{border-color:#1b5cd3;box-shadow:inset 0 0 0 1px #1b5cd3;background:#e5eeff}
+#miniDateGrid .customDate:after{content:"";position:absolute;top:1px;right:1px;width:5px;height:5px;border-radius:50%;background:#243253;box-shadow:0 0 0 1px #fff}
+#inspector .dateActions{margin:12px 0 0}
+#inspector .dateActions strong{font-size:12px;color:#244fad}
+#inspector [data-panel="miniDates"] .hint{margin:9px 0 0}
+@media(max-width:1180px){#inspector .monthTools button{padding-inline:4px}#inspector .monthTools{flex-wrap:wrap;gap:4px}}
+@media(pointer:coarse){#miniDateGrid button{height:34px}}
+/* Shift-click selection on the poster */
+#selection.multiple .frame{outline:1.5px solid var(--blue);background:#236bff0d}
+#inspector .blockEdit h3,#inspector .blockEdit>label{margin:0;font-size:13px;font-weight:550;color:var(--ink)}
+.blockEdit .colorbox{margin-top:9px;gap:10px}
+.blockEdit .colorbox input[type=color]{width:40px;height:26px}
+.blockEdit .colorbox input[type=text]{font-size:13px}
+.blockEdit .colorbox input::placeholder{text-transform:none}
+#blockPalette,.blockChips{display:flex;gap:6px;margin-top:9px}
+#blockPalette button{flex:1;min-width:0;min-height:25px;border:1px solid #0002;border-radius:5px;padding:0}
+#blockPalette button[aria-pressed=true],#blockPalette button:hover{outline:1.5px solid var(--blue);outline-offset:1px}
+.blockChips{flex-wrap:wrap}
+.blockChips button{min-width:0;max-width:100%;min-height:28px;padding:5px 8px;border:1px solid #cfdefc;background:#eaf1ff;color:#204fa9;font-size:12px}
+.blockChips button:hover{background:#dce9ff;border-color:#8aaef1}
+.blockChips span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.blockChips svg{flex:none;width:12px;height:12px}
+#inspector .blockEdit .hint{margin-top:10px}
+#layerActions [data-do="clearBlocks"]{width:auto;font-size:12px;padding-inline:9px}
+
 </style></head>
 <body spellcheck="false">
 <dialog id="welcome" aria-labelledby="welcomeTitle">
@@ -532,7 +602,11 @@ body.view .bar{display:none}
   </section>
   <section id="extras"><label class="inline"><input id="quickDay" type="checkbox">Дни недели</label><label class="inline"><input id="quickNotes" type="checkbox">Линии записи</label><label class="inline"><input id="quickWeek" type="checkbox">Номер недели</label><label class="inline"><input id="quickMini" type="checkbox">Мини-календарь</label><button id="bandLink" title="Выбрать полосу для перемещения и изменения размера">Полоса информации ↗</button></section>
   <section id="layouts"><div class="spread"><h2>Шаблоны</h2><label class="inline"><input type="checkbox" id="withArt" checked> С графикой</label></div><div id="templates"></div></section>
-  <section id="stack"><div class="spread"><h2>Слои</h2><button id="addText" data-icon="add">Текст</button></div><div id="layerList"></div></section>
+  <section id="stack"><div class="spread"><h2>Слои</h2><div class="group">
+   <button type="button" id="copyBlocks" data-icon="copy" title="Копировать выделение (⌘C / Ctrl+C)" aria-keyshortcuts="Meta+C Control+C" disabled></button>
+   <button type="button" id="pasteBlocks" data-icon="paste" title="Вставить на этот лист (⌘V / Ctrl+V)" aria-keyshortcuts="Meta+V Control+V" disabled></button>
+   <button id="addText" data-icon="add">Текст</button>
+  </div></div><div id="layerList"></div></section>
  </div>
  <div id="graphics" class="scroller" hidden><details ><summary>Стартовые композиции</summary><div class="palettegrid" id="looks"></div></details><details open><summary>Математика</summary><label>Закономерность<select id="preset"></select></label><div class="hint" id="desc"></div><details><summary>Своя формула</summary><label>Тип<select id="customKind"><option value="field">Поле f(x,y)</option><option value="curve">Кривая x(t), y(t)</option></select></label><label id="exprLabel">f(x,y)<input id="expr1" type="text" value="sin(a*x)*cos(b*y)"></label><label id="expr2Label" hidden>y(t)<input id="expr2" type="text" value="sin(b*t+p)"></label><div class="hint">Умножение 2*x, степень x^2. Переменные и функции — x, y, t, a, b, p, pi, e, sin, cos, tan, exp, log, sqrt, abs, floor, ceil, round, min, max, atan2, pow, sign, hypot.</div><button id="customApply">Применить формулу</button></details><div id="mathControls"></div></details><details open><summary>Графический язык</summary><label>Способ отрисовки<select id="style"></select></label><div class="row"><label>Форма модуля<select id="shape"><option value="mixed">По значению / разные</option><option value="square">Квадрат</option><option value="circle">Круг</option><option value="bar">Прямоугольник</option><option value="dash">Палочка</option><option value="diamond">Ромб</option></select></label><label>Концы линий<select id="cap"><option value="butt">Острые</option><option value="square">Квадратные</option><option value="round">Круглые</option></select></label></div><div id="styleControls"></div><label>Символы для знакового режима<input id="symbols" type="text" value="· + × ○ □ ∆ ∴ ∑" maxlength="60"></label><label>Второй математический слой<select id="mix"><option value="none">Нет</option></select></label><div id="mixControls"></div></details><details open><summary>Цвет и градиент</summary><div class="palettegrid" id="palettes"></div><div class="colors" id="colors"></div><div class="hint">Первый цвет задаёт фон. Остальные задают цвета графики.</div><label>Количество цветов<select id="colorMode"><option value="4">Четыре</option><option value="2">Два</option><option value="1">Один (монохром)</option></select></label><label><input type="checkbox" id="gradient"> Градиент</label><div class="row"><label>Направление<select id="gradDir"><option value="x">Горизонталь</option><option value="y">Вертикаль</option><option value="diag">Диагональ</option><option value="radial">Радиальное</option><option value="lens">Радиальное · блик</option><option value="mirror">Зеркальное</option><option value="aurora">Три цвета</option><option value="alternate">Чередование</option></select></label><label>Переход<select id="gradTo"><option value="next">К другому цвету</option><option value="paper">К цвету фона</option></select></label></div><div id="gradientControls"></div><button id="swapColors" style="width:100%">Поменять фон и первый цвет</button><label><input type="checkbox" id="transparent"> Прозрачный фон</label></details><details ><summary>Поле и трансформация</summary><label>Свободное поле<select id="space"><option value="none">Весь лист</option><option value="bottom">Снизу</option><option value="top">Сверху</option><option value="left">Слева</option><option value="right">Справа</option></select></label><div id="layoutControls"></div><div class="hint">Графику можно перетаскивать мышью. Поля отключены по умолчанию. При необходимости оставь место для дат.</div></details><div hidden><label><input type="checkbox" id="showFormula"> Показать формулу отдельным текстовым слоем</label><div id="formulaControls"></div></div><section><button id="reset">Сбросить графику</button></section></div>
  </aside>
@@ -570,7 +644,14 @@ body.view .bar{display:none}
   </div>
  </div>
  <aside id="right">
-  <div class="spread" id="insTitle"><h2 id="layerName"></h2><div class="group" id="layerActions"></div></div>
+  <div class="spread" id="insTitle"><h2 id="layerName" aria-live="polite"></h2><div class="group" id="layerActions"></div></div>
+  <div id="scope" role="group" aria-label="Область редактирования">
+   <div id="dayPick" role="group" aria-label="Выбрать дни"></div>
+   <div class="spread"><label class="inline"><input type="checkbox" id="allSheets" title="Применять правки ко всем неделям года, кроме обложки" autocomplete="off">На всех листах</label><span id="scopeCount" aria-live="polite"></span></div>
+   <label class="inline" hidden><input type="checkbox" id="sameKind" autocomplete="off">Все блоки этого типа</label>
+   <label class="inline" hidden title="Для образцов под полями цвета. Если снять галочку, выбранный оттенок будет одинаковым на всех листах."><input type="checkbox" id="ownPalette" checked autocomplete="off">Своя палитра для каждого листа</label>
+   <div id="scopeNote"></div>
+  </div>
   <div class="scroller" id="inspector"></div>
   <div id="newFont"><button id="fontBtn" data-icon="add" title="Шрифт будет доступен до перезагрузки страницы">Подключить шрифт</button><input id="fontFile" type="file" accept=".otf,.ttf,.woff" hidden></div>
  </aside>
@@ -670,8 +751,15 @@ body.view .bar{display:none}
   <p><b>Обложка.</b> Нажмите «+ Обложка». На ней появится рисунок текущей недели без дат. Выберите «+ Текст», введите заголовок и настройте его шрифт, размер и подложку. На обложку можно добавить несколько надписей.</p>
   <p><b>Графика.</b> Выберите математическую функцию или раскройте «Своя формула». Например, введите sin(a*x)*cos(b*y) и нажмите «Применить формулу». Ползунки меняют рисунок, а кнопка «Случайная композиция» предлагает новый вариант.</p>
   <p><b>Экспорт.</b> Скачайте постер в SVG или PNG, несколько листов в ZIP. В разделе «Флет-план» → «Палитры» можно скачать цвета всех недель в CSV и JSON.</p>
-  <p>Выберите дату или подпись прямо на листе. Стрелки сдвигают объект на 1 единицу, с Shift — на 10. Alt перемещает отдельно число, подпись или текст на белой полосе. Одна единица равна 0,3 мм. F открывает просмотр, Esc возвращает редактор.</p>
+  <p>Выберите объект прямо на листе. Удерживайте Shift и щёлкайте по другим объектам, чтобы добавить их или убрать из выделения. Перетащите выделенные объекты вместе или задайте им общий цвет в правой панели. Esc снимает выделение.</p>
+  <p>Для праздничной подписи откройте «Подложка» → «Форма» → «По строкам». Подложка повторяет длину строк, в том числе при автоматическом переносе. По умолчанию поля вокруг текста составляют 1 мм. Вылет по бокам и по высоте можно настроить отдельно.</p>
+  <p>Чтобы скопировать выделение, нажмите ⌘C, перейдите на другой лист в этой же вкладке и нажмите ⌘V. На Windows используйте Ctrl+C и Ctrl+V. Копии можно править независимо от оригиналов. Вставленные даты и названия дней остаются обычным текстом. Вся вставка отменяется одним ⌘Z или Ctrl+Z.</p>
+  <p>Стрелки сдвигают объект на 1 единицу, с Shift — на 10. Alt перемещает отдельно число, подпись или текст на белой полосе. Одна единица равна 0,3 мм. F открывает просмотр, Esc возвращает редактор.</p>
+  <p>Для одной даты выберите её на листе, для всей недели нажмите «Все 7». Галочка «На всех листах» распространяет последующие правки на все недели года, включая черновики и примеры. Обложка редактируется отдельно. Отдельный день в этом режиме означает, например, все понедельники. Заблокированные слои пропускаются.</p>
+  <p>Образцы под полями цвета повторяют палитру «Графики». Можно взять соответствующий цвет каждого листа или один общий оттенок. Введённый вручную HEX всегда общий. Автоматические надписи остаются своими, пока вы не замените сам текст.</p>
   <p>Потяните за угол рамки, чтобы масштабировать текст. Боковые ручки и Shift с углом изменяют габариты блока. У полосы меняется только подложка. Ручной ввод кегля отключает автоподгонку.</p>
+  <p>В режиме «На всех листах» перетаскивание блока на нижней полосе задаёт одинаковые координаты. Для уже готового макета нажмите «Повторить положение на всех листах». Снимите «Двигать всю полосу», чтобы выровнять только выбранный блок.</p>
+  <p>В мини-календаре нажмите на число или выберите несколько чисел в разделе «Отдельные даты». Задайте форму отметки, цвет фона и цифр. В режиме «На всех листах» меняется только выбранная календарная дата во всех миниатюрах этого месяца. «Вернуть авто» возвращает выбранные даты к обычной подсветке недели.</p>
   <p>Вытяните направляющую от линейки или задайте её в миллиметрах в меню линейки. Ноль совпадает с краем обрезного формата. Пунктир отмечает 10 мм под пружину. Для удаления перетащите линию за край или дважды щёлкните по ней.</p>
   <p>«Флет-план» показывает открытый лист, черновики и листы из серии. Пунктир отмечает пример для пустой недели. По щелчку открывается именно тот вариант, который вы видите. «Серия JSON» сохраняет ваши листы вместе с настройками палитр. Примеры попадут туда, когда вы откроете их или добавите в серию.</p><p>Проект и история доступны только в этой вкладке. Скачайте «Проект» → «Серия JSON», чтобы продолжить работу позже. Файлы шрифтов не входят в JSON. При повторном открытии подключите их заново.</p>
   <p>Цветовое пространство RGB. Вылеты по 5 мм можно включить при экспорте. Цветовой профиль согласуйте с типографией. Градиенты, фильтры и шрифты могут отличаться при импорте SVG.</p>
@@ -862,7 +950,7 @@ function modelStory(){const i=V('preset');return stories[i]||catalog[i]?.note||'
 function rangeInit(){for(let [host,rows] of Object.entries(configs)){for(let [id,label,lo,hi,val,step] of rows){let div=document.createElement('div');div.innerHTML=`<label for="${id}">${label}<output id="${id}Out">${val}</output></label><input type="range" id="${id}" min="${lo}" max="${hi}" value="${val}" step="${step}">` ;$(host).append(div);}}}
 function options(){let groups={};catalog.forEach((m,i)=>{if(!groups[m.group]){let g=document.createElement('optgroup');g.label=m.group;$('preset').append(g);groups[m.group]=g}let o=new Option(`${String(i+1).padStart(2,'0')} · ${m.name}`,i);groups[m.group].append(o);if(m!==custom)$('mix').add(new Option(m.name,i))});styles.forEach(([v,n])=>$('style').add(new Option(n,v)));}
 function paletteUI(){let host=$('palettes');palettes.forEach((p,i)=>{let b=document.createElement('button');b.className='palette';b.innerHTML=`${esc(p[0])}<span class="sw">${p.slice(1).map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;b.onclick=()=>{stopSeason();colors=p.slice(1);palIndex=i;syncColors();render();commit('Палитра')};host.append(b)});colors.forEach((c,i)=>{let input=document.createElement('input');input.type='color';input.title=i?'Графика '+i:'Фон';input.oninput=()=>{stopSeason();colors[i]=input.value;palIndex=-1;syncColors();schedule();defer('Палитра')};$('colors').append(input)});syncColors()}
-function syncColors(){[...$('colors').children].forEach((e,i)=>e.value=colors[i]);[...$('palettes').children].forEach((e,i)=>e.classList.toggle('selected',i===palIndex));}
+function syncColors(){syncBlockPalette();[...$('colors').children].forEach((e,i)=>e.value=colors[i]);[...$('palettes').children].forEach((e,i)=>e.classList.toggle('selected',i===palIndex));syncSamples()}
 const V=id=>+$ (id).value; // numeric control
 function random(seed){let s=seed>>>0;return()=>{s+=0x6D2B79F5;let t=Math.imul(s^s>>>15,1|s);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)/4294967296}}
 function config(){let p={};Object.values(configs).flat().forEach(([id])=>{p[id]=V(id);$(id+'Out').textContent=$(id).value});return p}
@@ -1051,8 +1139,8 @@ function mirrorEdges(id,W,H){
  }
  return '<g id="bleed-'+id+'" pointer-events="none">'+tiles+'</g>'
 }
-function bandSurface(ctx,l,id){
- if(!ctx.edge||l.kind!=='band'||l.plate!=='rect'||mod(l.angle,360)!==0)return backing(ctx,l);
+function bandSurface(ctx,l,id,layout){
+ if(!ctx.edge||l.kind!=='band'||l.plate!=='rect'||mod(l.angle,360)!==0)return backing(ctx,l,layout);
  // Extend any flush edge of the strip, keeping all type inside its own layer.
  const left=l.x+l.offsetX-l.padX,top=l.y+l.offsetY-l.padY,right=left+l.w+2*l.padX,bottom=top+l.h+2*l.padY;
  const add=(start,end,limit)=>[start<=.02&&end>0?max(0,start+ctx.edge):0,end>=limit-.02&&start<limit?max(0,limit+ctx.edge-end):0];
@@ -1098,6 +1186,7 @@ const filePrefix=()=>'Vse-shoditsya-'+yearDigits(calendarYear);
 const weekLabel=()=>WEEKS.length+' недели';
 const pageName=n=>n===0?'Обложка':'Лист '+pad(n);
 const isCover=()=>doc?.sheet===0;
+const onCover=l=>l?.kind==='text'||!!l?.sheetOnly;
 const coverPage=()=>isCover()?getState():series[0]||drafts[0];
 const currentPins=()=>Object.keys(series).map(Number).filter(n=>n<=WEEKS.length);
 let backToWeek=4;
@@ -1160,7 +1249,7 @@ function changeYear(y){
   if(last)restore({...last,calendar:{...last.calendar,tonePlan:doc.tonePlan,autoColors:doc.autoColors}});
   else doc.sheet=WEEKS.length
  }
- highlight=false;focusDay=-1;refresh();commit('Год '+y);
+ pickedBlocks=[];highlight=false;focusDay=-1;refresh();commit('Год '+y);
  status('Календарь на '+y+' год · '+weekLabel()+'. Оформление листов сохранено.')
 }
 function bindYear(id,update){
@@ -1211,7 +1300,7 @@ const templates=['Волна','Ступени','Растр','Спектр','Ко
 const familyNames=[fontMono,'Fira Code','Monoid','Fragment Mono','Arial','Times New Roman'];
 const equivalents={'Arial':'Arial, "Helvetica Neue", Helvetica, sans-serif','Times New Roman':'"Times New Roman", Times, serif'};
 const roleTitle={year:'Год',week:'Номер недели',month:'Месяц',date:'Даты',day:'Дни недели',notes:'Поля для записей',band:'Полоса информации',mini:'Календарь месяца',formula:'Формула',model:'Название модели',fact:'О формуле',text:'Текст'};
-const daily=l=>['date','day','notes'].includes(l.kind);
+const daily=l=>l.kind==='date'||l.kind==='day'||l.kind==='notes'&&!l.sheetOnly;
 const byId=id=>doc.layers.find(l=>l.id===id),week=()=>WEEKS[(doc.sheet||1)-1],model=()=>catalog[V('preset')],isLand=()=>$('orientation').value==='landscape';
 let geometry={};
 let doc,chosen='date',focusDay=-1,highlight=false,cache={},flow=[],usedFormula,drag=null,zoom=1,showGrid=false,snap=false,renderBusy=false;
@@ -1246,6 +1335,44 @@ function groupFor(id,solo=false){
  if(ribbonIds.includes(id)&&doc.joinFooter)return ribbonIds;
  if(doc.linked&&(id==='date'||id==='day'))return ['date','day','notes'];
  return [id]
+}
+// Take the final frame coordinates from the open sheet before visiting any
+// other week. Its grouping switch and Alt determine which blocks to place.
+function footerPlacement(ref,{dx,dy,solo=false,multi=sameType(),all=across()}){
+ if(!all||!ribbonIds.includes(ref.kind))return null;
+ const positions=new Map(),axes=[...(dx==null?[]:['x']),...(dy==null?[]:['y'])];
+ for(const item of doc.layers){
+  if(item.locked||!inSelection(item,ref,multi))continue;
+  const targets=[];
+  for(const id of groupFor(item.id,solo)){
+   const source=byId(id);if(!source||source.locked)continue;
+   const box=layerFrame(source,-1);
+   targets.push({id,kind:source.kind,x:num(box.x+(dx||0)),y:num(box.y+(dy||0))})
+  }
+  positions.set(item.id,targets)
+ }
+ return {
+  keys:axes.flatMap(k=>[k,k==='x'?'pinLeft':'pinTop']),
+  ids:new Set([...positions.values()].flat().map(p=>p.id)),
+  apply(l){
+   const targets=positions.get(l.id);
+   if(!targets){
+    // An additional copy on another sheet has no matching source frame.
+    if(dx!=null)l.x=num(l.x+dx);
+    if(dy!=null)l.y=num(l.y+dy);
+    return
+   }
+   for(const point of targets){
+    const target=byId(point.id);
+    if(!target||target.locked||target.kind!==point.kind)continue;
+    for(const k of axes){
+     target[k]=point[k];
+     target[k==='x'?'pinLeft':'pinTop']=true
+    }
+    target.legacy=false
+   }
+  }
+ }
 }
 function makeLayers(t,land){
  const W=land?1433.3333:1000,H=land?1000:1433.3333,P='#ffffff',ink='#141415',S=land?1.12:1;
@@ -1386,7 +1513,7 @@ function followField(m,p,fw,fh,W,H,cx,cy,scale){
 
 
 let fieldSample=null,privateRender=false;
-const installed=new Set(),parsed=new Map(),widths=new Map(),measure=document.createElement('canvas').getContext('2d');
+const installed=new Set(),parsed=new Map(),metricCache=new Map(),measure=document.createElement('canvas').getContext('2d');
 const ownFonts=new Map(),fontStyle=document.createElement('style');document.head.append(fontStyle);
 const inFile=name=>!!embedded[name+'|Regular'],faceName=name=>name;
 const localName=name=>name.replace(/[^a-zA-Z0-9\u0400-\u04ff ._-]/g,'').slice(0,70);
@@ -1410,7 +1537,7 @@ async function loadFonts(){
  fontStyle.textContent=Object.keys(embedded).map(cssFace).join('\n');
  await Promise.allSettled([...document.fonts].map(face=>face.load()));
  for(const name of familyNames)installed.add(name);
- widths.clear()
+ metricCache.clear()
 }
 function parsedFont(key){
  if(!parsed.has(key)){
@@ -1420,17 +1547,19 @@ function parsedFont(key){
  }
  return parsed.get(key)
 }
-function measureRun(l,s){
+function runMetrics(l,s){
  const key=l.font+'|'+l.weight+'|'+s;
- if(!widths.has(key)){
+ if(!metricCache.has(key)){
   measure.font=`${italic(l.weight)} ${weightOf(l.weight)} 100px ${fontList(l)}`;measure.fontKerning='none';
-  if(widths.size>12000)widths.clear();widths.set(key,measure.measureText(s).width/100)
+  if(metricCache.size>12000)metricCache.clear();metricCache.set(key,measure.measureText(s))
  }
- return widths.get(key)
+ return metricCache.get(key)
 }
+function measureRun(l,s){return runMetrics(l,s).width/100}
 function tracking(l,size){return l.fit&&l.track<0&&size<l.size?l.track*size/l.size:l.track}
 function textWidth(l,s,size){return max(0,measureRun(l,s)*size+tracking(l,size)*max(0,[...s].length-1))}
 function linesFor(l,str){
+ if(l.textRole)l={...l,kind:l.textRole};
  let size=l.size,lines;const room=['year','week'].includes(l.kind)?.91:l.kind==='date'?.94:1;
  function split(){
   let rows=[];
@@ -1465,17 +1594,78 @@ function grad(ctx,kind,a,b,l,angle){
  ctx.defs.push(kind==='radial'||kind==='gloss'?`<radialGradient id="${id}" cx="${l.lightX/100}" cy="${l.lightY/100}" r="${l.radius/100}">${stops}</radialGradient>`:`<linearGradient id="${id}" x1="${num(.5-c)}" y1="${num(.5-s)}" x2="${num(.5+c)}" y2="${num(.5+s)}">${stops}</linearGradient>`);
  return 'url(#'+id+')'
 }
-function backing(ctx,l){
+// Physical margins belong to the text backing. They stay constant when the font is resized.
+const stepPads={stepPadX:1,stepPadY:1};
+const hasTextRows=l=>!['band','notes','mini'].includes(l.kind);
+function stepContour(rows,align){
+ if(!rows.length)return '';
+ // Trace the outer edge once. Overlapping padding cannot double the opacity,
+ // split a gradient or draw strokes on the seams between adjacent lines.
+ const events=[],active=new Set(),bands=[];
+ const flushLeft=min(...rows.map(r=>r.left)),flushRight=max(...rows.map(r=>r.right));
+ for(const r of rows)events.push([r.top,r],[r.bottom,r]);
+ events.sort((a,b)=>a[0]-b[0]);
+ let top=events[0][0];
+ for(const [y,r] of events){
+  if(y>top&&active.size){
+   let left=Infinity,right=-Infinity;
+   for(const box of active){left=min(left,box.left);right=max(right,box.right)}
+   if(align==='start')left=flushLeft;
+   if(align==='end')right=flushRight;
+   const prev=bands.at(-1);
+   if(prev&&top>prev.bottom)prev.bottom=top=num((prev.bottom+top)/2);
+   if(prev&&left===prev.left&&right===prev.right)prev.bottom=y;
+   else bands.push({left,right,top,bottom:y})
+  }
+  if(y===r.top)active.add(r);else active.delete(r);
+  top=y
+ }
+ if(!bands.length)return '';
+ let d='M'+bands[0].left+' '+bands[0].top;
+ for(const b of bands)d+='H'+b.right+'V'+b.bottom;
+ for(let i=bands.length-1;i>=0;i--)d+='H'+bands[i].left+'V'+bands[i].top;
+ return d+'Z'
+}
+function stepPath(l,{lines,size,x,base}){
+ const dx=(l.stepPadX??stepPads.stepPadX)/MM_PER_UNIT+l.stroke/2;
+ const dy=(l.stepPadY??stepPads.stepPadY)/MM_PER_UNIT+l.stroke/2;
+ const anchor=l.align==='middle'?.5:l.align==='end'?1:0,scale=size/100;
+ let rows=[],path='';
+ for(const [k,s] of lines.entries()){
+  const text=s.trim();
+  if(!text){path+=stepContour(rows,l.align);rows=[];continue}
+  // Use the same line breaks, baseline and tracking as the SVG text. Account
+  // for glyph side bearings, accents, italic overhangs and manual indentation.
+  const m=runMetrics(l,text),prefix=s.slice(0,s.length-s.trimStart().length);
+  const indent=prefix?textWidth(l,prefix,size)+tracking(l,size):0;
+  const start=x-anchor*textWidth(l,s,size)+l.offsetX+indent;
+  const y=base+k*size*l.leading+l.offsetY;
+  const left=num(start-(m.actualBoundingBoxLeft??0)*scale-dx);
+  const right=num(start+textWidth(l,text,size)+((m.actualBoundingBoxRight??m.width)-m.width)*scale+dx+l.depth);
+  const top=num(y-(m.actualBoundingBoxAscent??74)*scale-dy);
+  const bottom=num(y+(m.actualBoundingBoxDescent??20)*scale+dy+l.depth);
+  if(right>left&&bottom>top)rows.push({left,right,top,bottom})
+ }
+ return path+stepContour(rows,l.align)
+}
+function backing(ctx,l,layout){
  if(l.plate==='none')return '';
- let w=max(.1,l.w+2*l.padX),h=max(.1,l.h+2*l.padY),x=l.w/2+l.offsetX,y=l.h/2+l.offsetY;
- if(l.plate==='square'||l.plate==='circle')w=h=max(w,h);
- const shape=l.plate==='circle'||l.plate==='ellipse'?`ellipse cx="${num(x)}" cy="${num(y)}" rx="${num(w/2)}" ry="${num(h/2)}"`:`rect x="${num(x-w/2)}" y="${num(y-h/2)}" width="${num(w)}" height="${num(h)}" rx="${l.plate==='pill'?num(min(w,h)/2):0}"`;
+ let shape;
+ if(l.plate==='steps'&&layout){
+  const path=stepPath(l,layout);
+  if(!path)return '';
+  shape='path d="'+path+'"'
+ }else{
+  let w=max(.1,l.w+2*l.padX),h=max(.1,l.h+2*l.padY),x=l.w/2+l.offsetX,y=l.h/2+l.offsetY;
+  if(l.plate==='square'||l.plate==='circle')w=h=max(w,h);
+  shape=l.plate==='circle'||l.plate==='ellipse'?`ellipse cx="${num(x)}" cy="${num(y)}" rx="${num(w/2)}" ry="${num(h/2)}"`:`rect x="${num(x-w/2)}" y="${num(y-h/2)}" width="${num(w)}" height="${num(h)}" rx="${l.plate==='pill'?num(min(w,h)/2):0}"`;
+ }
  return `<g opacity="${l.alpha/100}">${l.shadow?`<${shape} fill="${l.shadowColor}" transform="translate(${l.shadow} ${l.shadow})"/>`:''}<${shape} fill="${grad(ctx,l.fillMode,l.fill,l.end,l,l.direction)}" stroke="${l.borderColor}" stroke-width="${l.border}"/></g>`
 }
 function textRun(ctx,l,s,x,y,size,fill,anchor=l.align){
  if(!s)return '';
- if(l.track<0)l={...l,track:tracking(l,size)};
  const key=faceKey(l.font,l.weight),W=textWidth(l,s,size),offset=anchor==='middle'?W/2:anchor==='end'?W:0;
+ if(l.track<0)l={...l,track:tracking(l,size)};
  const stroke=l.stroke?` stroke="${l.strokeColor}" stroke-width="${l.stroke}" paint-order="stroke fill"`:'';
  let shape,shadow='';
  if(ctx.outlines){
@@ -1499,12 +1689,18 @@ function textRun(ctx,l,s,x,y,size,fill,anchor=l.align){
  }
  return shadow+`<g fill="${fill}"${stroke}>${shape}</g>`
 }
-function typeText(ctx,l,i){
+function textLayout(l,i){
+ if(l.textRole)l={...l,kind:l.textRole};
  const {lines,size}=linesFor(l,displayText(l,i));
  const x=l.align==='middle'?l.w/2:l.align==='start'?0:l.w;
  const base=l.h/2-(lines.length-1)*size*l.leading/2+size*(l.kind==='month'&&l.case!=='upper'?.245:l.kind==='date'||l.case==='upper'||l.kind==='week'||l.kind==='year'?.344:.29);
+ return {lines,size,x,base:l.legacy?l.legacyBase:base}
+}
+function typeText(ctx,l,i,layout=textLayout(l,i)){
+ if(l.textRole)l={...l,kind:l.textRole};
+ const {lines,size,x,base}=layout;
  let fill=grad(ctx,l.ink,l.color,l.color2,l,l.inkAngle);
- return lines.map((s,k)=>textRun(ctx,l,s,x,l.legacy?l.legacyBase+k*size*l.leading:base+k*size*l.leading,size,fill)).join('')
+ return lines.map((s,k)=>textRun(ctx,l,s,x,base+k*size*l.leading,size,fill)).join('')
 }
 function noteLines(l){
  let out='';
@@ -1514,15 +1710,48 @@ function noteLines(l){
  }
  return out
 }
-function chosenMonth(l){
- const days=week().days;
+const miniWeek=(l,days=week().days)=>WEEKS[l.sourceWeek-1]?.days||days;
+function chosenMonth(l,days){
+ days=miniWeek(l,days);
  if(l.which==='first')return days[0];
  if(l.which==='last')return days[6];
  return days[3].in_target_year?days[3]:days.find(d=>d.in_target_year)
 }
+// Date overrides are keyed by the complete date, including crossover years.
+const miniKey=(year,month,d)=>yearDigits(year)+'-'+pad(month)+'-'+pad(d);
+const miniMonthKey=(l,days)=>{const d=chosenMonth(l,days);return yearDigits(d.year)+'-'+pad(d.month)};
+const miniShapes={circle:'Круг',square:'Квадрат',strip:'Полоса',none:'Без фона'};
+const pickedDates=new Set();
+let pickedMonth='';
+function syncPickedDates(l){
+ const key=l.kind==='mini'?doc.sheet+'|'+l.id+'|'+miniMonthKey(l):'';
+ if(key!==pickedMonth){pickedDates.clear();pickedMonth=key}
+}
+function miniStatus(l,key,weekly){
+ const custom=l.dayMarks?.[key];
+ const shape=custom?.shape??(weekly?l.markShape:'none');
+ return {shape,fill:custom?.mark??l.mark,ink:custom?.markText??(shape==='none'?null:l.markText),custom:!!custom}
+}
+function validDayMarks(marks,slots=false){
+ if(!marks||typeof marks!=='object'||Array.isArray(marks))return false;
+ return Object.entries(marks).every(([key,mark])=>{
+  if(!/^(?:\d{4}|10000)-\d{2}-\d{2}$/.test(key))return false;
+  const [y,m,d]=key.split('-').map(Number);
+  if(dateString(dayUTC(y,m,d))!==key||!mark||typeof mark!=='object'||Array.isArray(mark))return false;
+  return Object.entries(mark).every(([k,v])=>typeof v==='string'&&(k==='shape'?Object.hasOwn(miniShapes,v):
+   ['mark','markText'].includes(k)&&(isColor(v)||slots&&/^@[0-4]$/.test(v))))
+ })
+}
+function assignMarks(marks,inks){
+ const out=clone(marks);
+ if(inks)for(const mark of Object.values(out))for(const k of ['mark','markText']){
+  if(/^@[0-4]$/.test(mark[k]))mark[k]=inks[+mark[k][1]]
+ }
+ return out
+}
 function miniLayout(l){
  const {month,year}=chosenMonth(l),start=(dayUTC(year,month,1).getUTCDay()+6)%7,total=dayUTC(year,month+1,0).getUTCDate();
- const rows=ceil((start+total)/7),title=l.showTitle!==false,labels=l.miniDays==='on'||(l.miniDays!=='off'&&byId('day').visible);
+ const rows=ceil((start+total)/7),title=l.showTitle!==false,labels=l.miniDays==='on'||(l.miniDays!=='off'&&(l.sourceDays==null?byId('day').visible:l.sourceDays>=0));
  const discrete=['circle','square'].includes(l.markShape),extra=max(0,l.track),top=(title?1.32:0)+(labels?1.05:0);
  const caption=months[month-1].toUpperCase()+' '+year;
  const width=measureRun(l,'28'),header=measureRun({...l,weight:'Bold'},caption);
@@ -1541,7 +1770,7 @@ function miniLayout(l){
 }
 function miniCalendar(ctx,l){
  const {month,year,start,total,rows,title,labels,caption,size,step,mark,top}=miniLayout(l);
- const sx=l.w/7,selected=new Set(week().days.filter(d=>d.month===month&&d.year===year).map(d=>d.day));
+ const sx=l.w/7,selected=new Set(miniWeek(l).filter(d=>d.month===month&&d.year===year).map(d=>d.day));
  const ink=grad(ctx,l.ink,l.color,l.color2,l,l.inkAngle);
  let center=(l.h-(rows+top)*step)/2+step*.5,out='';
  if(title){
@@ -1549,20 +1778,29 @@ function miniCalendar(ctx,l){
   center+=1.32*step
  }
  if(labels){
-  week().days.forEach((v,k)=>{if(l.miniDays==='on'||resolved(byId('day'),k).visible)out+=textRun(ctx,l,v.short,(k+.5)*sx,center+size*.27,size*.8,ink,'middle')});
+  miniWeek(l).forEach((v,k)=>{if(l.miniDays==='on'||(l.sourceDays==null?resolved(byId('day'),k).visible:l.sourceDays&(1<<k)))out+=textRun(ctx,l,v.short,(k+.5)*sx,center+size*.27,size*.8,ink,'middle')});
   center+=1.05*step
  }
  for(let d=1;d<=total;d++){
-  const k=start+d-1,cx=(k%7+.5)*sx,cy=center+floor(k/7)*step,hit=selected.has(d)&&l.markShape!=='none';
-  if(hit){
-   const attrs=`data-date="${yearDigits(year)}-${pad(month)}-${pad(d)}" fill="${l.mark}"`;
-   if(l.markShape==='circle')out+=`<circle ${attrs} cx="${num(cx)}" cy="${num(cy)}" r="${num(mark/2)}"/>`;
+  const k=start+d-1,cx=(k%7+.5)*sx,cy=center+floor(k/7)*step;
+  const date=miniKey(year,month,d),style=miniStatus(l,date,selected.has(d));
+  const shape=style.shape,tile=mark||min(sx*.95,step*.94);
+  let fontSize=size;
+  if(shape!=='none'){
+   const attrs=`data-date="${date}" fill="${style.fill}"`;
+   if(shape==='circle')out+=`<circle ${attrs} cx="${num(cx)}" cy="${num(cy)}" r="${num(tile/2)}"/>`;
    else{
-    const w=mark||sx,h=mark||step;
-    out+=`<rect ${attrs} x="${num(cx-w/2)}" y="${num(cy-h/2)}" width="${num(w+(mark?0:.12))}" height="${num(h)}"/>`
+    const w=shape==='strip'?sx:tile,h=shape==='strip'?step:tile;
+    out+=`<rect ${attrs} x="${num(cx-w/2)}" y="${num(cy-h/2)}" width="${num(w+(shape==='strip'?.12:0))}" height="${num(h)}"/>`
    }
+   // A single round or square mark fits the current grid without moving its neighbours.
+   if(!mark&&shape!=='strip')fontSize=min(size,tile*.7,max(1,(tile*.82-max(0,l.track)*(d>=10?1:0))/measureRun(l,String(d))))
   }
-  out+=textRun(ctx,l,String(d),cx,cy+size*.34,size,hit?l.markText:ink,'middle')
+  out+=textRun(ctx,l,String(d),cx,cy+fontSize*.34,fontSize,style.ink??ink,'middle');
+  if(ctx.preview&&!l.locked){
+   const selectedDate=highlight&&!pickedBlocks.length&&chosen===l.id&&pickedDates.has(date);
+   out+=`<rect data-mini-date="${date}" x="${num(cx-sx/2)}" y="${num(cy-step/2)}" width="${num(sx)}" height="${num(step)}" fill="transparent" pointer-events="all"${selectedDate?' class="pickedDate"':''}/>`
+  }
  }
  return out
 }
@@ -1587,7 +1825,9 @@ function layerFrame(raw,i){
   }
   if(w>l.w||h>l.h){
    const shiftX=(l.w-w)*(l.align==='start'?0:l.align==='end'?1:.5),shiftY=(l.h-h)/2,a=l.angle*PI/180;
-   l={...l,x:l.x+shiftX*cos(a)-shiftY*sin(a),y:l.y+shiftX*sin(a)+shiftY*cos(a),w,h}
+   // A longer caption or an extra row of dates may enlarge the frame.
+   // Aligned footer blocks keep their chosen top and left edges.
+   l={...l,x:l.pinLeft?l.x:l.x+shiftX*cos(a)-shiftY*sin(a),y:l.pinTop?l.y:l.y+shiftX*sin(a)+shiftY*cos(a),w,h}
   }
  }
  return l
@@ -1596,19 +1836,20 @@ function layerFrame(raw,i){
 function typeLayer(ctx,part){
  let out=[];
  for(const raw of doc.layers){
-  if(isCover()&&raw.kind!=='text'&&part!=='formula')continue;
+  if(isCover()&&!onCover(raw)&&part!=='formula')continue;
   if(part==='formula'?raw.id!=='formula':!raw.visible)continue;
   const draw=i=>{
    let l=layerFrame(raw,i),outside=i>=0&&!week().days[i].in_target_year;
    if(!l.visible&&part!=='formula'||outside&&doc.adjacent==='hide')return;
 
-   let content=l.kind==='band'?'':l.kind==='notes'?noteLines(l):l.kind==='mini'?miniCalendar(ctx,l):typeText(ctx,l,i);
-   if(outside&&doc.adjacent==='dim')content='<g opacity=".58">'+content+'</g>';
+   const layout=hasTextRows(l)?textLayout(l,i):null;
+   let content=l.kind==='band'?'':l.kind==='notes'?noteLines(l):l.kind==='mini'?miniCalendar(ctx,l):typeText(ctx,l,i,layout);
+   if(l.dimmed||outside&&doc.adjacent==='dim')content='<g opacity=".58">'+content+'</g>';
    const id=l.id+(i>=0?'-'+i:'');
    const p=ctx.preview?` data-id="${raw.id}" data-day="${i}" class="${l.locked?'locked':'movable'}"`:'';
    const rect=ctx.preview?`<rect class="hit" width="${num(l.w)}" height="${num(l.h)}" fill="transparent" pointer-events="all"/>`:'';
-   if(ctx.preview&&highlight&&chosen===raw.id&&(focusDay===-1||focusDay===i))ctx.frames.push({l,i});
-   out.push(`<g id="layer-${id}"${p} transform="translate(${num(l.x)} ${num(l.y)}) rotate(${l.angle})">${bandSurface(ctx,l,id)}${rect}${content}</g>`)
+   if(ctx.preview&&highlight&&(pickedBlocks.length?pickedBlock(raw.id,i):selectedLayer(raw)&&(focusDay===-1||focusDay===i)))ctx.frames.push({l,i});
+   out.push(`<g id="layer-${id}"${p} transform="translate(${num(l.x)} ${num(l.y)}) rotate(${l.angle})">${bandSurface(ctx,l,id,layout)}${rect}${content}</g>`)
 
   };
   if(daily(raw))for(let i=0;i<7;i++)draw(i);else draw(-1)
@@ -1619,6 +1860,7 @@ function typeLayer(ctx,part){
 
 
 const iconPaths={
+ paste:'M9 3h6v4H9zM9 5H5v16h14V5h-4M9 12h6M9 16h4',
  foldRight:'M2 4h20v16H2zM15.5 4v16M7 9l3 3-3 3',
  showRight:'M2 4h20v16H2zM15.5 4v16M10 9l-3 3 3 3',
  ruler:'M3 5h18v14H3zM7 5v6M11 5v3M15 5v6M19 5v3',
@@ -1644,9 +1886,9 @@ function titleFor(l){return l.title||roleTitle[l.kind]}
 function pickLabel(l){return l.kind==='text'?l.text.trim().slice(0,20)||'Текст':titleFor(l)}
 function syncLayers(){
  $('quickDay').checked=byId('day').visible;$('quickNotes').checked=byId('notes').visible;$('quickWeek').checked=byId('week').visible;$('quickMini').checked=byId('mini').visible;
- if(isCover()&&byId(chosen)?.kind!=='text')chosen=doc.layers.find(l=>l.kind==='text')?.id||'';
+ if(isCover()&&!onCover(byId(chosen)))chosen=doc.layers.find(onCover)?.id||'';
  if(!isCover()&&!byId(chosen))chosen='date';
- $('layerList').innerHTML=doc.layers.filter(l=>!isCover()||l.kind==='text').reverse().map(l=>`<div class="layer ${chosen===l.id?'active':''} ${!l.visible?'off':''}" data-layer="${l.id}"><button data-do="select">${icon(({band:'image',mini:'grid',date:'date',day:'calendar',notes:'notes',formula:'code',fact:'notes'})[l.kind]||'text')}${esc(pickLabel(l))}</button>${btn('lock',l.locked?'lock':'unlock',l.locked?'Разблокировать':'Заблокировать',l.locked?'class="fixed"':'')}${btn('visibility',l.visible?'eye':'hide',l.visible?'Скрыть':'Показать')}</div>`).join('');
+ $('layerList').innerHTML=doc.layers.filter(l=>!isCover()||onCover(l)).reverse().map(l=>`<div class="layer ${(pickedBlocks.length?pickedBlocks.some(b=>b.id===l.id):selectedLayer(l))?'active':''} ${!l.visible?'off':''}" data-layer="${l.id}"><button data-do="select">${icon(({band:'image',mini:'grid',date:'date',day:'calendar',notes:'notes',formula:'code',fact:'notes'})[l.kind]||'text')}${esc(pickLabel(l))}</button>${btn('lock',l.locked?'lock':'unlock',l.locked?'Разблокировать':'Заблокировать',l.locked?'class="fixed"':'')}${btn('visibility',l.visible?'eye':'hide',l.visible?'Скрыть':'Показать')}</div>`).join('');
 }
 function syncWeek(){
  seasonBadge();
@@ -1656,45 +1898,348 @@ function syncWeek(){
  $('toggleType').innerHTML=icon(doc.visible?'eye':'hide');
  document.querySelectorAll('#templates button').forEach((el,i)=>el.classList.toggle('active',doc.template===i))
 }
-const openPanels=new Set(['type','back','write','content','single']);
+// Sheet scope is an editor preference and is never baked into a sheet or its F3 code.
+const across=()=>!isCover()&&$('allSheets').checked;
+const sameType=()=>!isCover()&&$('sameKind').checked;
+const paletteFields=['color','color2','strokeColor','shadowColor','borderColor','depthColor','fill','end','mark','markText'];
+const sameBlockType=(q,ref)=>q.kind===ref?.kind&&daily(q)===daily(ref);
+const inSelection=(q,ref,multi=sameType())=>sameBlockType(q,ref)&&(q.id===ref.id||multi);
+const selectedLayer=l=>l.id===chosen||sameType()&&sameBlockType(l,byId(chosen));
+const savedPages=()=>({...drafts,...series});
+const weeklyPages=()=>Object.entries(savedPages()).filter(([n])=>+n>0&&+n<=WEEKS.length&&+n!==doc.sheet);
+const openSlots=()=>isCover()?0:WEEKS.length-1-weeklyPages().length;
+const matches=(page,id)=>page.layers.find(q=>q.id===id);
+const styleParts=l=>[l,...(l.items||[]),...(l.overrides||[])];
+let emptyStyles={},otherBefore=new Map();
+
+// Store a sparse set of properties. Each repeated layer has a shared value,
+// seven geometry records and seven individual overrides. Absent overrides
+// must stay absent after undo and after importing a series.
+function changedKeys(a,b){
+ const left=styleParts(a),right=styleParts(b),changed=new Set();
+ left.forEach((part,i)=>{
+  const next=right[i];
+  for(const k of new Set([...Object.keys(part),...Object.keys(next)])){
+   if(['id','kind','items','overrides','title','locked'].includes(k))continue;
+   if(part[k]!==next[k]&&(!['stories','dayMarks'].includes(k)||JSON.stringify(part[k])!==JSON.stringify(next[k])))changed.add(k)
+  }
+ });
+ return [...changed]
+}
+function captureStyle(l,keys){
+ const out={kind:l.kind,values:{}},parts=styleParts(l);
+ for(const k of keys)out.values[k]=parts.map(p=>p[k]===undefined?null:typeof p[k]==='object'?clone(p[k]):p[k]);
+ return out
+}
+function applyStyles(page,styles,inks){
+ for(const l of page.layers){
+  const patch=styles[l.id];
+  if(!patch||patch.kind!==l.kind)continue;
+  const parts=styleParts(l);
+  for(const [k,values] of Object.entries(patch.values))values.forEach((value,i)=>{
+   if(value===null)delete parts[i][k];
+   else if(k==='dayMarks')parts[i][k]=assignMarks(value,inks);
+   else if(inks&&paletteFields.includes(k)&&/^@[0-4]$/.test(value))parts[i][k]=inks[+value[1]];
+   else parts[i][k]=typeof value==='object'?clone(value):value
+  })
+ }
+}
+function mergeStyle(l,keys){
+ if(!keys.length)return;
+ const patch=captureStyle(l,keys),prev=emptyStyles[l.id];
+ if(prev?.kind===l.kind)Object.assign(prev.values,patch.values);
+ else emptyStyles[l.id]=patch
+}
+function putPage(n,page){
+ drafts[n]=page;if(series[n])series[n]=page
+}
+// Record only changed fields on other sheets. One undo step includes every
+// affected week, even when the current sheet already had the chosen value.
+function takeOtherChanges(){
+ const result={};
+ for(const [n,before] of otherBefore){
+  const examples=n==='examples',back={},forward={};
+  const after=examples?forSheet(before,doc.sheet,'editing'):series[n]||drafts[n];
+  if(!after)continue;
+  for(const l of before.calendar.layers){
+   const q=matches(after.calendar,l.id);if(q?.kind!==l.kind)continue;
+   const keys=changedKeys(l,q);if(!keys.length)continue;
+   back[l.id]=captureStyle(l,keys);forward[l.id]=captureStyle(q,keys)
+  }
+  if(Object.keys(back).length){
+   result[n]=[back,forward];
+   // A preview can become a draft between this edit and an undo/redo.
+   if(examples)result[n].push(WEEKS.map(w=>w.sheet).filter(k=>k!==doc.sheet&&!drafts[k]&&!series[k]))
+  }
+ }
+ otherBefore.clear();
+ return result
+}
+function editSelection(ref,keys,change,{multi=sameType()&&ref.id===chosen,all=across(),locked=false,needFlow=false,linkedIds}={}){
+ const eligible=l=>inSelection(l,ref,multi)&&(locked||!l.locked);
+ const run=(virtual=false)=>{
+  const picked=doc.layers.filter(eligible);
+  for(const l of picked)change(l,virtual);
+  return picked
+ };
+ editPages(run,{keys,eligible,all,needFlow,linkedIds})
+}
+// A hand-picked group changes only the open sheet. The same transaction
+// keeps its style changes out of the previews for still-unused weeks.
+function editPages(run,{keys=[],eligible,all=false,needFlow,linkedIds}={}){
+ const spare=openSlots()?forSheet(getState(),doc.sheet,'editing'):null;
+ const pendingPages=[];
+ // Work on copies so neither a pin nor a stale draft can overwrite a change.
+ if(all)for(const [n,original] of weeklyPages()){
+  if(!original.calendar.layers.some(eligible))continue;
+  const page=clone(original);
+  withSheet(page,()=>{
+   if(needFlow&&doc.follow)build('type',false,true);
+   run()
+  });
+  pendingPages.push([n,original,page])
+ }
+ const before=spare?clone(doc.layers):null;
+ let futureTargets=[];
+ if(spare&&all&&!otherBefore.has('examples'))otherBefore.set('examples',clone(spare));
+ if(spare&&all)futureTargets=withSheet(spare,()=>{
+  if(needFlow&&doc.follow)build('type',false,true);
+  return run(true)
+ });
+ run();
+ for(const [n,original,page] of pendingPages){
+  if(!otherBefore.has(n))otherBefore.set(n,original);
+  putPage(n,page)
+ }
+ if(spare){
+  // A local edit must not leak into the templates for empty weeks. Save the
+  // preceding values for those properties only. Preserve all other layout settings.
+  for(const [j,original] of before.entries()){
+   if(original.sheetOnly)continue;
+   const next=spare.calendar.layers[j],was=emptyStyles[original.id];
+   const fields=changedKeys(original,doc.layers[j]);
+   if(all&&(futureTargets.includes(next)||linkedIds?.has(next.id)&&!next.locked))fields.push(...keys);
+   if(all){
+    const prev=clone(original);
+    applyStyles({layers:[prev]},emptyStyles,null);
+    fields.push(...changedKeys(prev,next))
+   }
+   const unique=[...new Set(fields)].filter(k=>all||was?.kind!==next.kind||!Object.hasOwn(was.values,k));
+   if(unique.length)mergeStyle(next,unique)
+  }
+ }
+}
+const openPanels=new Set(['type','back','write','content','single','miniDates']);
+function selectionInfo(raw){
+ const pages=across()?weeklyPages().map(([,s])=>s):[];
+ pages.unshift({calendar:doc,colors});
+ let free=0;
+ if(across()&&!raw.sheetOnly&&(free=openSlots())>0)pages.push(forSheet(getState(),doc.sheet,'repeat'));
+ const copies=pages.some(p=>p.calendar.layers.some(l=>sameBlockType(l,raw)&&l.id!==raw.id));
+ $('sameKind').parentElement.hidden=!copies;
+ if(!copies)$('sameKind').checked=false;
+ const list=[],labels=[],swatches=[],markedMonths=[];
+ const mixedPaper=ribbonIds.includes(raw.kind)&&pages.some(s=>s.vals?.orientation&&s.vals.orientation!==$('orientation').value);
+ const month=raw.kind==='mini'&&pickedDates.size?miniMonthKey(raw):null;
+ let count=0,skipped=0;
+ for(const state of pages){
+  const page=state.calendar;
+  const layers=page.layers.filter(l=>inSelection(l,raw));
+  const times=state===pages.at(-1)&&free?free:1;
+  if(layers.some(l=>!l.locked))count+=times;
+  for(const l of layers){
+   if(l.locked){skipped+=times;continue}
+   if(month&&(times>1||miniMonthKey(l,WEEKS[(page.sheet||1)-1].days)===month))markedMonths.push(l);
+   const indices=daily(l)&&focusDay<0?[0,1,2,3,4,5,6]:[focusDay];
+   for(const i of indices){
+    const record=daily(l)?{...l,...l.items[i],...l.overrides[i]}:l;
+    if(daily(l)&&focusDay<0){record.x=l.x;record.y=l.y}
+    if(daily(l))record.visible=l.visible&&record.visible;
+    list.push(record);swatches.push(state.colors);
+    if(raw.kind==='date'){
+     const day=matches(page,'day'),o=day.overrides[i];
+     labels.push(day.visible&&o.visible!==false?(o.days||day.days):'off')
+    }
+   }
+  }
+ }
+ const varied=k=>list.some(o=>(o[k]??stepPads[k])!==(list[0]?.[k]??stepPads[k]));
+ const slot=k=>colors.findIndex((_,j)=>list.every((l,i)=>l[k]?.toLowerCase()===swatches[i][j].toLowerCase()));
+ return {list,labels,count,skipped,varied,slot,mixedPaper,markedMonths}
+}
+function showScope(l,info){
+ $('scope').classList.toggle('wideEdit',across());
+ $('ownPalette').parentElement.hidden=!across();
+ $('scopeCount').textContent=across()?info.count+' из '+WEEKS.length:pageName(doc.sheet);
+ $('scopeNote').textContent=info.skipped?'Пропущено заблокированных блоков · '+info.skipped:
+  across()&&info.count<WEEKS.length?'Только на листах с таким блоком.':'';
+ if(info.mixedPaper)$('scopeNote').textContent+=($('scopeNote').textContent?' · ':'')+'Листы разной ориентации. При одинаковых X и Y блок может выйти за край. Проверьте флет-план.';
+ const pick=$('dayPick');
+ pick.replaceChildren();
+ if(daily(l))for(const [index,title] of ['Все 7',...week().days.map(q=>q.short)].entries()){
+  const i=index-1,b=document.createElement('button');
+  b.type='button';b.dataset.i=i;b.textContent=title;
+  b.title=(i<0?({day:'Все дни недели',date:'Все даты',notes:'Все поля для записей'})[l.kind]:week().days[i].weekday)+(across()?' на всех листах':' на этом листе');
+  b.setAttribute('aria-pressed',String(focusDay===i));pick.append(b)
+ }
+}
+function markMixed(el,info){
+ for(const field of el.querySelectorAll('[data-k],#dayMode')){
+  const k=field.dataset.k;
+  const mixed=k==='caption'?false:k?info.varied(k):info.labels.some(mode=>mode!==info.labels[0]);
+  if(!mixed)continue;
+  field.title='У выбранных блоков разные значения. Правка применится ко всем выбранным блокам.';
+  if(field.type==='checkbox'){field.checked=false;field.indeterminate=true;continue}
+  if(field.type==='color'){
+   const hex=field.nextElementSibling,slot=info.slot(k);hex.dataset.mixed='';hex.value='';
+   hex.placeholder=slot<0?'Разные':slot?'Графика '+slot:'Фон';
+   if(slot>=0)hex.dataset.paletteIndex=slot;
+   continue
+  }
+  if(field.tagName==='SELECT')field.add(new Option('Разные','',true,true),0);
+  else if(field.type==='number'){field.value='';field.placeholder='Разные'}
+  else if(field.type==='text'){field.value='';field.placeholder='Разные'}
+  field.dataset.mixed='';
+  if(field.tagName==='SELECT'){field.options[0].disabled=true;field.selectedIndex=0}
+ }
+}
+function syncSamples(){
+ for(const row of $('inspector').querySelectorAll('.inkSamples')){
+  const input=row.previousElementSibling.querySelector('[data-hex]'),hex=input.value.toLowerCase();
+  for(const [i,button] of [...row.children].entries()){
+   const c=colors[i],name=(i?'Графика '+i:'Фон')+' · '+c.toUpperCase();
+   button.style.backgroundColor=c;
+   button.title=name+(across()&&$('ownPalette').checked?' · из палитры каждого листа':'');
+   button.setAttribute('aria-label',row.getAttribute('aria-label')+' · '+name);
+   button.setAttribute('aria-pressed',String(hex===c.toLowerCase()||!hex&&+input.dataset.paletteIndex===i))
+  }
+ }
+}
+function initScope(){
+ $('dayPick').onclick=e=>{
+  const b=e.target.closest('[data-i]');if(!b)return;
+  flush();selectLayer(chosen,+b.dataset.i,true,false)
+ };
+ $('allSheets').onchange=$('sameKind').onchange=()=>{
+  flush();highlight=true;inspector();syncLayers();render()
+ };
+ $('ownPalette').onchange=syncSamples
+}
+const dayFields={dateShape:'shape',dateFill:'mark',dateText:'markText'};
+function monthCells(l){
+ const {month,year,start,total}=miniLayout(l);
+ const weekDays=new Set(miniWeek(l).map(d=>miniKey(d.year,d.month,d.day)));
+ return Array.from({length:total},(_,i)=>{
+  const day=i+1,key=miniKey(year,month,day),weekly=weekDays.has(key);
+  return {day,key,weekly,column:(start+i)%7+1,...miniStatus(l,key,weekly)}
+ })
+}
+function miniDatePanel(l,row,color,info){
+ const {month,year}=chosenMonth(l),cells=monthCells(l),picked=cells.filter(d=>pickedDates.has(d.key));
+ const days=miniWeek(l).map(d=>`<span>${esc(d.short)}</span>`).join('');
+ const grid=cells.map(d=>{
+  const label=d.day+' '+forms[month-1]+' '+year+(d.custom?' · своя отметка':d.weekly?' · текущая неделя':'');
+  const paper=toLab(d.ink||l.color)[0]>.65?'#2a2a2d':'transparent';
+  return `<button type="button" data-pick-date="${d.key}" aria-label="${label}" title="${label}" aria-pressed="${pickedDates.has(d.key)}" class="${d.custom?'customDate':''}" style="grid-column:${d.column};--day-bg:${d.shape==='none'?paper:d.fill};--day-color:${d.ink||l.color}"><span class="${d.shape}">${d.day}</span></button>`
+ }).join('');
+ const tool=(action,label,disabled=false)=>`<button type="button" data-mini-action="${action}" ${disabled?'disabled':''}>${label}</button>`;
+ const top=`<div class="spread monthTools"><strong>${months[month-1]} ${year}</strong><div>${tool('week','Неделя')}${tool('month','Месяц')}${tool('clear','Снять',!picked.length)}</div></div>`;
+ const calendar=top+`<div id="miniDateGrid" role="group" aria-label="Даты для выделения">${days}${grid}</div>`;
+ if(!picked.length)return calendar+'<p class="hint">Выберите одно или несколько чисел, затем задайте форму или цвет. Точка отмечает даты со своей настройкой.</p>';
+ const same=k=>picked.every(d=>d[k]===picked[0][k]);
+ const shapes=new Set(info.markedMonths.flatMap(item=>picked.map(d=>item.dayMarks?.[d.key]?.shape)));
+ const chosenShape=shapes.size===1?[...shapes][0]:'';
+ const label=picked.length===1?picked[0].day+' '+forms[month-1]:'Выбрано · '+picked.length;
+ const options=Object.entries(miniShapes).map(([k,title])=>`<option value="${k}" ${chosenShape===k?'selected':''}>${title}</option>`).join('');
+ const choice=`<label>Форма отметки<select data-k="dateShape"><option value="" disabled ${!chosenShape?'selected':''}>${shapes.size>1?'Разные':'Авто'}</option>${options}</select></label>`;
+ const inks=row(color('dateFill','Фон даты',picked[0].fill,!same('fill')),color('dateText','Цифры даты',picked[0].ink||l.color,!same('ink')));
+ const where=across()?'На всех листах, где показан этот месяц.':'Только на этом листе.';
+ return calendar+`<div class="spread dateActions"><strong>${label}</strong>${tool('reset','Вернуть авто')}</div>`+choice+inks+`<p class="hint">${where} «Вернуть авто» снимает личные настройки выбранных дат.</p>`
+}
+function pickMiniDate(key,add=true,fromPoster=false){
+ const l=byId(chosen);if(!l||l.kind!=='mini'||l.locked)return;
+ syncPickedDates(l);
+ if(!add)pickedDates.clear();
+ if(pickedDates.has(key))pickedDates.delete(key);else pickedDates.add(key);
+ highlight=true;openPanels.add('miniDates');
+ render();inspector();
+ if(fromPoster){
+  revealInspector();
+  const panel=$('inspector').querySelector('[data-panel="miniDates"]');
+  if(panel)panel.scrollIntoView({block:'nearest'})
+ }
+}
+function dateAction(action){
+ const l=byId(chosen);if(!l||l.kind!=='mini'||l.locked)return;
+ if(action==='reset'){
+  editMiniDates(l,'reset');render();inspector();commit('Отметки дат');return
+ }
+ pickedDates.clear();
+ if(action!=='clear')for(const d of monthCells(l))if(action==='month'||d.weekly)pickedDates.add(d.key);
+ highlight=true;render();inspector()
+}
+function editMiniDates(raw,k,value,slot=null){
+ if(!pickedDates.size)return;
+ const prefix=miniMonthKey(raw),relative=slot!==null&&across()&&$('ownPalette').checked;
+ const current=monthCells(raw).filter(d=>pickedDates.has(d.key));
+ editSelection(raw,['dayMarks'],(l,virtual)=>{
+  // Examples share a template. Only the exact dates can appear in a rendered month.
+  if(!virtual&&miniMonthKey(l)!==prefix)return;
+  for(const d of current){
+   if(k==='reset'){if(l.dayMarks)delete l.dayMarks[d.key];continue}
+   l.dayMarks??={};
+   const mark=l.dayMarks[d.key]??={};
+   if(k==='dateFill'&&(!mark.shape||mark.shape==='none'))mark.shape=d.shape==='none'?'circle':d.shape;
+   mark[dayFields[k]]=relative?(virtual?'@'+slot:colors[slot]):value
+  }
+  if(l.dayMarks&&!Object.keys(l.dayMarks).length)delete l.dayMarks
+ });
+ schedule();defer('Отметки дат')
+}
 function inspector(top=false){
- $('newFont').hidden=isCover()&&!byId(chosen);
+ $('scope').hidden=!!pickedBlocks.length||isCover();
+ $('newFont').hidden=!!pickedBlocks.length||isCover()&&!byId(chosen);
+ if(pickedBlocks.length)return blockInspector();
  if(isCover()&&!byId(chosen)){
   $('layerName').textContent='Текст обложки';$('layerActions').replaceChildren();
   $('inspector').innerHTML='<section class="coverHelp"><p>Введите название, год или любую подпись. У каждого текста можно настроить шрифт, кегль, цвет и подложку.</p><button class="wide primary" data-do="coverText">'+icon('add')+'Добавить текст</button><button class="wide" data-do="coverArt">'+icon('image')+'Настроить графику</button></section>';
   return
  }
  const el=$('inspector'),scroll=top?0:el.scrollTop,raw=byId(chosen)||doc.layers[0];chosen=raw.id;
- const bulk=daily(raw)&&focusDay<0,i=daily(raw)?focusDay:-1,l=bulk?{...raw,w:raw.items[0].w,h:raw.items[0].h}:layerFrame(raw,i),kind=l.kind;
- const idx=doc.layers.indexOf(raw);
+ syncPickedDates(raw);
+ const bulk=daily(raw)&&focusDay<0,i=daily(raw)?focusDay:-1,l=bulk?{...raw,...raw.items[0],...raw.overrides[0],x:raw.x,y:raw.y,visible:raw.visible&&raw.overrides[0].visible!==false}:layerFrame(raw,i),kind=l.kind;
+ const idx=doc.layers.indexOf(raw),info=selectionInfo(raw);
+ showScope(raw,info);
  $('layerName').textContent=titleFor(l);
- $('layerActions').innerHTML=btn('up','up','На слой выше',idx===doc.layers.length-1||l.locked?'disabled':'')+btn('down','lower','На слой ниже',!idx||isCover()&&doc.layers[idx-1]?.kind!=='text'||l.locked?'disabled':'')+btn('duplicate','copy','Дублировать слой')+btn('lock',l.locked?'lock':'unlock',l.locked?'Разблокировать':'Заблокировать')+btn('reset','reset','Сбросить слой',l.locked?'disabled':'')+(l.id!==kind?btn('delete','remove','Удалить копию или текст',l.locked?'disabled':''):'');
+ $('layerActions').innerHTML=btn('up','up','На слой выше',idx===doc.layers.length-1||l.locked?'disabled':'')+btn('down','lower','На слой ниже',!idx||isCover()&&!onCover(doc.layers[idx-1])||l.locked?'disabled':'')+btn('duplicate','copy','Дублировать слой')+btn('lock',l.locked?'lock':'unlock',l.locked?'Разблокировать':'Заблокировать')+btn('reset','reset','Сбросить слой',l.locked?'disabled':'')+(l.id!==kind?btn('delete','remove','Удалить копию или текст',l.locked?'disabled':''):'');
  const row=(...a)=>'<div class="row">'+a.join('')+'</div>';
- const inp=(k,s,lo=-20000,hi=20000,step=.1)=>`<label>${s}<input type="number" step="${step}" min="${lo}" max="${hi}" value="${num(l[k])}" data-k="${k}"></label>`;
- const color=(k,s)=>`<label>${s}<span class="colorbox"><input type="color" value="${l[k]}" data-k="${k}" aria-label="${s}"><input type="text" value="${l[k]}" data-hex="${k}" maxlength="7" aria-label="HEX · ${s}"></span></label>`;
+ const inp=(k,s,lo=-20000,hi=20000,step=.1)=>`<label>${s}<input type="number" step="${step}" min="${lo}" max="${hi}" value="${num(l[k]??stepPads[k])}" data-k="${k}"></label>`;
+ const color=(k,s,value=l[k],mixed=false)=>`<div class="colorField">${s}<div class="colorbox"><input type="color" value="${value}" data-k="${k}" aria-label="${s}"><input type="text" value="${mixed?'':value}" ${mixed?'data-mixed placeholder="Разные"':''} data-hex="${k}" maxlength="7" aria-label="HEX · ${s}"></div><div class="inkSamples" data-color="${k}" role="group" aria-label="${s}">${colors.map((_,i)=>`<button type="button" data-slot="${i}"></button>`).join('')}</div></div>`;
  const check=(k,s)=>`<label class="check"><input type="checkbox" data-k="${k}"${l[k]?' checked':''}> ${s}</label>`;
  const select=(k,s,opts,extra='')=>`<label>${s}<select data-k="${k}" ${extra}>${Object.entries(opts).map(([v,n])=>`<option value="${esc(v)}"${v===String(l[k])?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
  const panel=(k,s,inner)=>`<details data-panel="${k}" ${openPanels.has(k)?'open':''}><summary>${s}</summary>${inner}</details>`;
  const tiny=(k,s)=>`<button class="tiny" type="button" data-do="${k}">${s}</button>`;
  let html='',content='';
  if(daily(l)){
-  html+=`<section><div class="group daily">${['Все',...week().days.map(q=>q.short)].map((s,j)=>`<button type="button" data-i="${j-1}" class="${focusDay===j-1?'active':''}">${s}</button>`).join('')}</div>`;
-  if(!bulk)html+=`<div class="spread">${check('visible','Видно · '+week().days[i].day+'.'+pad(week().days[i].month))}${tiny('clearDay','Сброс дня')}</div>`;
+  html+='<section>';
+  if(!bulk)html+=`<div class="spread">${check('visible',across()?'Видно · '+week().days[i].short:'Видно · '+week().days[i].day+'.'+pad(week().days[i].month))}${tiny('clearDay','Сброс дня')}</div>`;
+  else if(kind!=='date'||across()||!l.visible||info.varied('visible'))html+=check('visible',({date:'Показывать даты',day:'Показывать дни недели',notes:'Показывать линии'})[kind]);
   if(kind==='date')html+=select('numbers','Формат числа',{pad:'01, 02, 03',short:'1, 2, 3',long:'01.01, 02.01'});
   if(kind==='date'){
-   let d=byId('day'),q=resolved(d,i),mode=d.visible&&q.visible?q.days:'off';
+   let d=byId('day'),q=resolved(d,i),mode=info.labels[0]??(d.visible&&q.visible?q.days:'off');
    html+=`<label>Название дня<select id="dayMode"><option value="off" ${mode==='off'?'selected':''}>Без подписи</option><option value="short" ${mode==='short'?'selected':''}>ПН, ВТ, СР</option><option value="full" ${mode==='full'?'selected':''}>Понедельник, вторник…</option></select></label>`;
    if(mode!=='off')html+=`<div class="actions">${tiny('editDay','Настроить подпись')}</div>`
   }
   if(kind==='day')html+=select('days','Названия',{full:'Понедельник',short:'ПН'});
-  if(!bulk&&kind==='day')html+=`<label>Свой текст<input type="text" data-k="caption" value="${esc(labelText(l,i))}"></label>`+(!l.auto?tiny('auto','Вернуть название'):'');
+  if(!bulk&&kind==='day')html+=`<label>Свой текст<input type="text" data-k="caption" value="${esc(labelText(l,i))}"></label>`+(!l.auto||info.list.length>1?tiny('auto','Вернуть название'):'');
   html+='</section>'
  }
- if(ribbonIds.includes(l.id))html+=`<section><label class="inline"><input type="checkbox" id="linkStrip" ${doc.joinFooter?'checked':''}> Двигать всю полосу</label><p class="hint">Alt перемещает объект отдельно. Ручки меняют размер выбранного блока.</p>${kind==='band'?tiny('restoreBand','Вернуть полосу вниз'):''}</section>`;
+ if(ribbonIds.includes(l.id))html+=`<section><label class="inline"><input type="checkbox" id="linkStrip" ${doc.joinFooter?'checked':''}> Двигать всю полосу</label><p class="hint">${across()?'При перемещении координаты на всех листах совпадут. ':''}Alt перемещает объект отдельно. Ручки меняют размер выбранного блока.</p>${across()?'<button type="button" class="alignFooter" data-do="alignFooter">Повторить положение на всех листах</button>':''}${kind==='band'?tiny('restoreBand','Вернуть полосу вниз'):''}</section>`;
  if(kind==='mini'){
   html+='<section class="miniopts">'+select('markShape','Выделение недели',{strip:'Полоса',circle:'Кружки',square:'Квадраты',none:'Без выделения'})+check('showTitle','Месяц и год над сеткой')+select('miniDays','Дни недели в сетке',{auto:'Как на постере',off:'Скрыть',on:'Показать'})+'</section>'
+  html+=panel('miniDates','Отдельные даты',miniDatePanel(l,row,color,info))
  }
- if(!daily(l)&&kind!=='mini'&&kind!=='band'){
+ if(!daily(l)&&kind!=='mini'&&kind!=='band'&&kind!=='notes'){
   content=`<label>${kind==='fact'?'Текст этой модели':kind==='formula'?'Подпись на постере':'Текст'}<textarea data-k="caption" maxlength="4000" rows="${kind==='fact'?5:kind==='formula'||kind==='text'?3:1}">${esc(labelText(l))}</textarea></label>`;
   if(kind!=='text')content+=`<div class="spread"><small>${l.auto&&!(kind==='fact'&&l.stories?.[storyKey()]!=null)?'Авто':'Свой текст'}</small>${tiny('auto','Вернуть авто')}</div>`;
   if(kind==='year')content+=check('autoPlate','Расширять для двух лет');
@@ -1714,21 +2259,32 @@ function inspector(top=false){
  }else if(kind==='notes'){
   html+=panel('write','Линии для записей',row(inp('lines','Количество',0,15,1),inp('pen','Толщина',0,15))+row(color('color','Линии'),select('rule','Рисунок',{solid:'Линии',dash:'Штрихи',dots:'Точки'}))+inp('lineAlpha','Непрозрачность, %',0,100,1))
  }
- let plate=select('plate','Форма',{none:'Нет',rect:'Прямоугольник',square:'Квадрат',circle:'Круг',ellipse:'Овал',pill:'Капсула'});
+ let plate=select('plate','Форма',{none:'Нет',rect:'Прямоугольник',...(hasTextRows(l)?{steps:'По строкам'}:{}),square:'Квадрат',circle:'Круг',ellipse:'Овал',pill:'Капсула'});
  if(l.plate!=='none'){
   plate=row(plate,select('fillMode','Заливка',modes))+row(color('fill','Цвет'),l.fillMode!=='solid'?color('end','Второй цвет'):inp('alpha','Непрозрачность, %',0,100,1));
   if(l.fillMode!=='solid')plate+=row(inp('alpha','Непрозрачн., %',0,100,1),['linear','mirror'].includes(l.fillMode)?inp('direction','Угол, °',-360,360,1):inp('radius','Радиус, %',1,300,1));
-  plate+=row(inp('padX','Поля X',-600,1200,1),inp('padY','Поля Y',-600,1200,1))+row(inp('offsetX','Сдвиг X'),inp('offsetY','Сдвиг Y'))+row(inp('shadow','Тень',-100,100,1),color('shadowColor','Цвет тени'))+row(inp('border','Контур',0,50),color('borderColor','Цвет контура'))
+  if(l.plate==='steps'&&hasTextRows(l)){
+   plate+='<p class="subhead">Вылет подложки</p>'+row(inp('stepPadX','По бокам, мм',0,100,.1),inp('stepPadY','Сверху и снизу, мм',0,100,.1))+'<p class="hint">Пустая строка разделяет подложку на части.</p>'
+  }else plate+=row(inp('padX','Поля X',-600,1200,1),inp('padY','Поля Y',-600,1200,1));
+  plate+=row(inp('offsetX','Сдвиг X'),inp('offsetY','Сдвиг Y'))+row(inp('shadow','Тень',-100,100,1),color('shadowColor','Цвет тени'))+row(inp('border','Контур',0,50),color('borderColor','Цвет контура'))
  }
  if(['gloss','radial'].includes(l.fillMode)||['gloss','radial'].includes(l.ink))plate+=row(inp('lightX','Центр X, %',0,100,1),inp('lightY','Центр Y, %',0,100,1));
  html+=panel('back','Подложка',plate);
  html+=panel('place','Положение и размер',row(inp('x',bulk?'Сдвиг X':'X'),inp('y',bulk?'Сдвиг Y':'Y'),inp('angle','Угол, °',-360,360,1))+row(inp('w','Ширина',1,20000,1),inp('h','Высота',1,20000,1))+'<p class="hint">1 ед. = 0,3 мм. Поворот относительно верхнего левого угла.</p>');
+ if(!daily(raw)&&(across()||sameType()))html='<section class="scopeVisible">'+check('visible','Показать блок')+'</section>'+html;
  el.innerHTML=(raw.locked?'<section>Слой заблокирован</section>':'')+`<fieldset ${raw.locked?'disabled':''}>${html}</fieldset>`;
+ markMixed(el,info);
+ const caption=el.querySelector('[data-k="caption"]');
+ if(caption&&info.list.length>1){
+  const mixed=info.varied('auto')||info.varied('text')||l.auto&&across()&&kind!=='day';
+  if(mixed){caption.placeholder=l.auto?'Авто · для каждого листа':'Разные тексты';caption.value=''}
+  caption.parentElement.insertAdjacentHTML('afterend','<p class="captionNote">Введённый текст заменит подпись во всех выбранных блоках.</p>')
+ }
+ syncSamples();
  for(const d of el.querySelectorAll('details'))d.ontoggle=()=>{if(d.isConnected)d.open?openPanels.add(d.dataset.panel):openPanels.delete(d.dataset.panel)};
  el.scrollTop=scroll;syncFitHint()
 }
-function setDayLabel(mode,i=-1){
- const l=byId('day');if(l.locked){status('Сначала разблокируйте слой «Дни недели».',true);syncLayers();return}
+function writeDayLabel(l,mode,i){
  if(i<0){
   l.visible=mode!=='off';
   if(l.visible){l.days=mode;for(let item of l.overrides){delete item.visible;delete item.days}}
@@ -1741,54 +2297,332 @@ function setDayLabel(mode,i=-1){
   if(q.visible){q.days=mode;q.auto=true}
   if(l.overrides.every(q=>q.visible===false)){l.visible=false;for(let q of l.overrides)delete q.visible}
  }
+}
+function setDayLabel(mode,i=-1){
+ const l=byId('day');
+ if(l.locked){status('Сначала разблокируйте слой «Дни недели».',true);syncLayers();return}
+ editSelection(l,mode==='off'?['visible']:['days','visible'],q=>writeDayLabel(q,mode,i));
  syncLayers();render();inspector(false);commit('Дни недели')
 }
-
-
-function editProp(k,val){
- let l=byId(chosen);if(!l||l.locked)return;
+function showLayer(l,value){
+ l.visible=value;
+ if(daily(l)&&value)for(const o of l.overrides)delete o.visible
+}
+function toggleLayer(l,value){
+ editSelection(l,['visible'],q=>{
+  if(value&&daily(q)&&q.overrides.every(o=>o.visible===false))showLayer(q,true);
+  else q.visible=value
+ },{locked:!across()&&!sameType()});
+ syncLayers();render();inspector();commit(titleFor(l))
+}
+function writeProp(l,i,k,val){
  l.legacy=false;
- const single=daily(l)&&focusDay>=0,dst=single?l.overrides[focusDay]:l;
+ const single=daily(l)&&i>=0,dst=single?l.overrides[i]:l;
  if((k==='x'||k==='y')&&ribbonIds.includes(l.id)&&doc.joinFooter)for(let id of ribbonIds){let q=byId(id);if(!q.locked&&id!==l.id)q[k]=num(q[k]+val-l[k])}
  if(k==='size'){
   dst.fit=false;dst.freeFrame=false;
   if(!single&&daily(l))for(const item of l.overrides){delete item.fit;delete item.freeFrame}
-  const check=$('inspector').querySelector('[data-k="fit"]');if(check)check.checked=false
  }
  if((k==='x'||k==='y')&&(single||!daily(l))){
-  const frame=layerFrame(l,single?focusDay:-1),source=resolved(l,single?focusDay:-1);
+  const frame=layerFrame(l,single?i:-1),source=resolved(l,single?i:-1);
   val=num(val-frame[k]+source[k])
  }
- if((k==='w'||k==='h')&&(single||!daily(l))&&!resolved(l,single?focusDay:-1).fit){
-  const cur=layerFrame(l,single?focusDay:-1);
+ if((k==='w'||k==='h')&&(single||!daily(l))&&!resolved(l,single?i:-1).fit){
+  const cur=layerFrame(l,single?i:-1);
   if(!cur.freeFrame){
    dst.w=num(cur.w);dst.h=num(cur.h);
    dst.x=num(cur.x-(single?l.x:0));dst.y=num(cur.y-(single?l.y:0));dst.freeFrame=true
   }
  }
  if(k==='w'&&dst.autoPlate){
-  const shown=layerFrame(l,-1);dst.autoPlate=false;dst.x=num(shown.x);
-  const check=$('inspector').querySelector('[data-k="autoPlate"]');if(check)check.checked=false
+  const shown=layerFrame(l,-1);dst.autoPlate=false;dst.x=num(shown.x)
  }
- if(k==='visible'&&val&&l.kind==='day'&&!l.visible&&single){setDayLabel(l.days,focusDay);return}
- if(k==='caption'){
+ if(k==='visible'){
+  if(!single)showLayer(l,val);
+  else if(val&&!l.visible){
+   for(const o of l.overrides)o.visible=false;
+   l.visible=true;dst.visible=true
+  }else dst.visible=val
+ }
+ else if(k==='caption'){
   if(l.kind==='fact'){l.stories[storyKey()]=val;l.auto=true}
   else {dst.auto=false;dst.text=val}
-  if(l.kind==='text')syncLayers()
  }else if(k==='prefix'){dst.auto=true;dst.prefix=val}
  else if(single&&(k==='x'||k==='y'))dst[k]=num(val-l[k]);
- else if(!single&&daily(l)&&['w','h'].includes(k)){for(let j=0;j<7;j++){l.items[j][k]=val;delete l.overrides[j][k]}}
+ else if(!single&&daily(l)&&['w','h'].includes(k)){
+  for(let j=0;j<7;j++){l.items[j][k]=val;delete l.overrides[j][k]}
+  if(!l.fit)l.freeFrame=true;
+  for(const o of l.overrides)if(!(o.fit??l.fit))o.freeFrame=true
+ }
  else{
   dst[k]=val;if(!single&&daily(l)&&!['x','y'].includes(k))for(let o of l.overrides)delete o[k]
  }
- schedule();defer(titleFor(l))
 }
+function editProp(k,val,slot=null){
+ const raw=byId(chosen);if(!raw||raw.locked)return;
+ if(raw.kind==='mini'&&Object.hasOwn(dayFields,k))return editMiniDates(raw,k,val,slot);
+ if((k==='x'||k==='y')&&across()&&ribbonIds.includes(raw.kind)){
+  const placement=footerPlacement(raw,{['d'+k]:val-layerFrame(raw,-1)[k]});
+  editSelection(raw,placement.keys,placement.apply,{linkedIds:placement.ids});
+  schedule();defer('Положение · '+titleFor(raw));return
+ }
+ const i=focusDay,relative=slot!==null&&across()&&$('ownPalette').checked;
+ const keys=k==='caption'?(raw.kind==='fact'?['stories','auto']:['text','auto']):
+  k==='size'?['size','fit','freeFrame']:k==='prefix'?['prefix','auto']:[k];
+ editSelection(raw,keys,(l,virtual)=>{
+  const value=relative?(virtual?'@'+slot:colors[slot]):val;
+  writeProp(l,i,k,value)
+ },{needFlow:daily(raw)&&i>=0&&['w','h'].includes(k)});
+ if(k==='size'||k==='w'){
+  const check=$('inspector').querySelector('[data-k="'+(k==='size'?'fit':'autoPlate')+'"]');
+  if(check){check.checked=false;check.indeterminate=false}
+ }
+ if(raw.kind==='text'&&k==='caption'||k==='visible')syncLayers();
+ schedule();defer(titleFor(raw))
+}
+// Manual selection stores poster instances, never layer references or project data.
+// A date and its weekday use the same index but have different layer IDs.
+let pickedBlocks=[];
+const pickedBlock=(id,i)=>pickedBlocks.some(b=>b.id===id&&b.i===i);
+function editableBlock({id,i}){
+ const l=byId(id);
+ if(!l||l.locked||!l.visible||!doc.visible||isCover()&&!onCover(l))return false;
+ return daily(l)?i>=0&&!!l.items[i]&&l.overrides[i]?.visible!==false&&
+  (doc.adjacent!=='hide'||week().days[i].in_target_year):i===-1
+}
+function setPickedBlocks(list){
+ list=list.filter(editableBlock);
+ if(!list.length)return clearPosterSelection();
+ if(list.length===1)return selectLayer(list[0].id,list[0].i);
+ pickedBlocks=list;
+ const last=list.at(-1);
+ chosen=last.id;focusDay=last.i;highlight=true;
+ $('sameKind').checked=false;pickedDates.clear();
+ syncLayers();render();inspector(true)
+}
+function clearPosterSelection(){
+ const hadGroup=pickedBlocks.length>0;
+ pickedBlocks=[];highlight=false;
+ if(hadGroup){syncLayers();inspector(true)}
+ render()
+}
+function previewPicks(){
+ if(!highlight)return [];
+ if(pickedBlocks.length)return pickedBlocks;
+ return frames.map(({l,i})=>({id:l.id,i})).filter(editableBlock)
+}
+// Keep the source independent of drafts, undo history and the system text clipboard.
+let blockClipboard=null;
+let inheritedText=new WeakSet();
+function snapshotBlock({id,i}){
+ const raw=byId(id);
+ if(raw.kind==='text'||raw.kind==='band')return clone(raw);
+ if(raw.kind==='mini'){
+  const mini=clone(raw);
+  mini.sourceWeek??=doc.sheet;
+  // An automatic header may show only some weekdays, depending on the source.
+  mini.sourceDays??=byId('day').visible?week().days.reduce((mask,d,k)=>resolved(byId('day'),k).visible?mask|(1<<k):mask,0):-1;
+  return mini
+ }
+ // Freeze each selected label and its actual frame, including automatic day offsets.
+ const l=clone(layerFrame(raw,i));
+ delete l.items;delete l.overrides;delete l.stories;
+ if(i>=0&&!week().days[i].in_target_year&&doc.adjacent==='dim')l.dimmed=true;
+ if(l.kind!=='notes'){
+  l.text=labelText(l,i);l.textRole=l.kind;l.kind='text';l.auto=false;l.freeFrame=true
+ }
+ return l
+}
+function copyBlocks(){
+ const picks=previewPicks().filter(editableBlock);
+ if(!picks.length)return;
+ flush();
+ // Stacking order follows the source sheet, regardless of Shift-click order.
+ const order=new Map(doc.layers.map((l,j)=>[l.id,j]));
+ picks.sort((a,b)=>order.get(a.id)-order.get(b.id)||a.i-b.i);
+ blockClipboard={sheet:doc.sheet,land:isLand(),layers:picks.map(snapshotBlock)};
+ $('pasteBlocks').disabled=false;
+ status('Скопировано · '+picks.length+'   /   Вставить ⌘V или Ctrl+V')
+}
+function pasteOffset(layers){
+ // Only an in-place duplicate needs a nudge. On a different paper orientation,
+ // bring the whole selection onto the page in one translation, without scaling.
+ let step=doc.sheet===blockClipboard.sheet?16:0;
+ const first=layers[0];
+ while(doc.layers.some(l=>l.sheetOnly&&l.kind===first.kind&&l.text===first.text&&l.x===first.x+step&&l.y===first.y+step))step+=16;
+ if(blockClipboard.land===isLand())return [step,step];
+ const xs=[],ys=[];
+ for(const l of layers){
+  const a=l.angle*PI/180;
+  for(const x of [0,l.w])for(const y of [0,l.h]){
+   xs.push(l.x+x*cos(a)-y*sin(a));ys.push(l.y+x*sin(a)+y*cos(a))
+  }
+ }
+ return sheetMM().map((mm,j)=>{
+  const v=j?ys:xs,lo=-min(...v),hi=mm/MM_PER_UNIT-max(...v);
+  return lo<=hi?clamp(step,lo,hi):(lo+hi)/2
+ })
+}
+function pasteBlocks(){
+ if(!blockClipboard)return;
+ flush();
+ const layers=clone(blockClipboard.layers);
+ // An unused week may already have inherited the very same text. Replace only
+ // untouched, auto-inherited copies. Existing drafts and saved pages are additive.
+ const remaining=doc.sheet===blockClipboard.sheet?doc.layers:doc.layers.filter(l=>!inheritedText.has(l)||!layers.some(q=>q.id===l.id&&JSON.stringify(q)===JSON.stringify(l)));
+ if(remaining.length+layers.length>300)return status('На листе может быть до 300 слоёв. Выберите меньше объектов.',true);
+ const ids=new Set([...doc.layers,...layers].map(l=>l.id));
+ for(const page of Object.values({...drafts,...series}))for(const l of page.calendar.layers)ids.add(l.id);
+ const [dx,dy]=pasteOffset(layers);
+ let n=1;
+ for(const l of layers){
+  while(ids.has('paste'+n))n++;
+  l.id='paste'+n++;l.sheetOnly=true;l.x+=dx;l.y+=dy
+ }
+ const next=remaining.concat(layers),state=getState();
+ state.calendar.layers=next;
+ try{validate(state)}catch{return status('Не удалось вставить выделение. Проверьте размеры и содержимое блоков.',true)}
+ doc.layers=next;doc.visible=true;
+ $('sameKind').checked=false;pickedDates.clear();
+ revealInspector();syncWeek();setPickedBlocks(layers.map(l=>({id:l.id,i:-1})));
+ commit('Вставка объектов · '+layers.length);
+ status('Вставлено · '+layers.length)
+}
+function blockShortcut(e){
+ if(!(e.metaKey||e.ctrlKey)||e.altKey||e.shiftKey||e.defaultPrevented||e.isComposing||viewing())return false;
+ const key=e.code||'Key'+e.key?.toUpperCase();
+ if(key!=='KeyC'&&key!=='KeyV')return false;
+ if(e.target.isContentEditable||e.target.matches('textarea,input:not([type=checkbox],[type=radio],[type=button],[type=range],[type=color])'))return false;
+ if(key==='KeyC'&&(!previewPicks().length||window.getSelection?.()?.toString()))return false;
+ if(key==='KeyV'&&!blockClipboard)return false;
+ e.preventDefault();
+ if(!e.repeat){
+  if(e.target.matches('select,input'))e.target.blur();
+  if(key==='KeyC')copyBlocks();else pasteBlocks()
+ }
+ return true
+}
+function blockName({id,i}){
+ const l=byId(id);
+ if(i<0)return pickLabel(l);
+ const d=week().days[i];
+ if(l.kind==='date')return pad(d.day)+'.'+pad(d.month);
+ if(l.kind==='notes')return 'Линии · '+d.short;
+ return displayText(resolved(l,i),i)||d.short
+}
+function blockColor({id,i}){
+ const l=resolved(byId(id),i);
+ return (l.kind==='band'?l.fill:l.color).toLowerCase()
+}
+function syncBlockPalette(){
+ const row=$('blockPalette');
+ if(!row)return;
+ const hex=$('blockHex').value.toLowerCase();
+ for(const [j,b] of [...row.children].entries()){
+  const c=colors[j],label=(j?'Графика '+j:'Фон')+' · '+c.toUpperCase();
+  b.style.backgroundColor=c;b.title=label;b.setAttribute('aria-label',label);
+  b.setAttribute('aria-pressed',String(c.toLowerCase()===hex))
+ }
+}
+function blockInspector(){
+ const el=$('inspector'),color=blockColor(pickedBlocks[0]),mixed=pickedBlocks.some(q=>blockColor(q)!==color);
+ $('layerName').textContent='Выбрано · '+pickedBlocks.length;
+ $('layerActions').innerHTML='<button type="button" data-do="clearBlocks" title="Снять выделение (Esc)">Снять</button>';
+ const chips=pickedBlocks.map((q,j)=>{
+  const label=esc(blockName(q));
+  return `<button type="button" data-unpick="${j}" title="Убрать из выделения · ${label}" aria-label="Убрать из выделения · ${label}"><span>${label}</span>${icon('close')}</button>`
+ }).join('');
+ el.innerHTML=`<section class="blockEdit">
+  <label for="blockColor">Общий цвет</label>
+  <div class="colorbox"><input type="color" id="blockColor" data-k="color" value="${color}"><input id="blockHex" type="text" data-hex="color" maxlength="7" value="${mixed?'':color}" placeholder="Разные" aria-label="HEX · Общий цвет" autocomplete="off" spellcheck="false"></div>
+  <div id="blockPalette" role="group" aria-label="Цвета палитры">${colors.map((_,j)=>`<button type="button" data-block-slot="${j}"></button>`).join('')}</div>
+  <p class="hint">Цвет и положение меняются только на этом листе.</p>
+ </section>
+ <section class="blockEdit">
+  <h3>Выделенные объекты</h3>
+  <div class="blockChips">${chips}</div>
+  <p class="hint">Shift + клик добавляет объект или снимает с него выделение.</p>
+  <p class="hint">Потяните за любой выделенный объект или используйте стрелки. С Shift шаг в 10 раз больше.</p>
+ </section>`;
+ el.scrollTop=0;syncBlockPalette();
+ $('blockHex').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}}
+}
+function tintBlocks(color){
+ if(!isColor(color)||!pickedBlocks.length)return;
+ editPages(()=>{
+  for(const {id,i} of pickedBlocks){
+   const raw=byId(id);
+   if(!raw||raw.locked)continue;
+   const dst=i<0?raw:raw.overrides[i];
+   dst[raw.kind==='band'?'fill':'color']=color
+  }
+ });
+ $('blockHex').value=color;
+ if($('blockColor').value!==color.toLowerCase())$('blockColor').value=color;
+ syncBlockPalette();schedule()
+}
+// Snapshot all coordinates before any write. Long day labels can inherit the
+// date's position, and notes may move automatically to avoid the bottom strip.
+function movePickedBlocks(dx,dy){
+ if(!dx&&!dy)return;
+ const positions=[],fixed=[];
+ for(const raw of doc.layers){
+  if(!raw.visible)continue;
+  const put=i=>{
+   const moving=pickedBlock(raw.id,i);
+   if(!moving&&!(raw.kind==='day'&&pickedBlock('date',i))&&!(raw.kind==='notes'&&pickedBlock('band',-1)))return;
+   const {x,y,visible}=resolved(raw,i);
+   if(!visible)return;
+   const dst=i<0?raw:raw.overrides[i];
+   const a={raw,i,dst,x,y};
+   if(moving&&!raw.locked)positions.push(a);else fixed.push(a)
+  };
+  if(daily(raw))for(let i=0;i<7;i++)put(i);else put(-1)
+ }
+ for(const {raw,i,dst,x,y} of positions){
+  dst.x=num(x+dx-(i<0?0:raw.x));dst.y=num(y+dy-(i<0?0:raw.y))
+ }
+ for(const {raw,i,dst,x,y} of fixed){
+  const now=resolved(raw,i);
+  if(now.x!==x||now.y!==y){dst.x=num(x-raw.x);dst.y=num(y-raw.y)}
+ }
+}
+function moveBlockGesture(d,dx,dy,skip){
+ [d.dx,d.dy]=shiftForGuide(d.hit,dx,dy,skip);
+ doc.layers=clone(d.before);
+ movePickedBlocks(d.dx,d.dy)
+}
+function finishBlockGesture(d,cancel){
+ if(d.moved){
+  doc.layers=d.before;
+  if(!cancel&&(d.dx||d.dy)){
+   editPages(()=>movePickedBlocks(d.dx,d.dy));
+   commit('Перемещение · '+pickedBlocks.length)
+  }
+  render();inspector()
+ }else if(!cancel){
+  if(d.removeOnClick)setPickedBlocks(d.removeOnClick);
+  else if(!d.adding)selectLayer(d.hit.raw.id,d.hit.i);
+  if(pickedBlocks.length)revealInspector()
+ }
+}
+
 function selectLayer(id,i=-1,show=true,scroll=true){
+ pickedBlocks=[];
+ if(chosen!==id)$('sameKind').checked=false;
  chosen=id;focusDay=i;highlight=show;syncLayers();render();inspector(scroll)
 }
 function layerAction(key,id=chosen){
+ if(key==='clearBlocks')return clearPosterSelection();
+ if(pickedBlocks.length&&key!=='select')clearPosterSelection();
  const l=byId(id),idx=doc.layers.indexOf(l);if(!l)return;
  if(key==='select')return selectLayer(id);if(key==='editDay')return selectLayer('day',focusDay);
+ if(key==='alignFooter'&&!l.locked&&across()){
+  const placement=footerPlacement(l,{dx:0,dy:0});
+  if(!placement)return;
+  editSelection(l,placement.keys,placement.apply,{linkedIds:placement.ids});
+  commit('Положение · '+titleFor(l));render();inspector();status('Положение выровнено');return
+ }
  if(key==='restoreBand'){
   const defs=makeLayers(doc.template,isLand());
   for(const id of ribbonIds){let q=byId(id),def=defs.find(v=>v.id===id);if(!q.locked){q.x=def.x;q.y=def.y;if(q.kind==='band'){q.w=def.w;q.h=def.h;q.angle=0}}}
@@ -1801,17 +2635,28 @@ function layerAction(key,id=chosen){
   if(l.locked&&daily(l))for(const o of l.overrides){if(o.frozen){delete o.x;delete o.frozen}}
   l.locked=!l.locked
  }
- else if(key==='visibility'){l.visible=!l.visible;if(l.visible&&daily(l)&&l.overrides.every(o=>o.visible===false))for(let o of l.overrides)delete o.visible}
+ else if(key==='visibility')return toggleLayer(l,!l.visible);
  else if(key==='duplicate'){
   let copy=clone(l);copy.id=nextId();copy.title=roleTitle[l.kind]+' · копия';copy.x+=16;copy.y+=16;copy.locked=false;copy.visible=true;
-  doc.layers.splice(idx+1,0,copy);chosen=copy.id;focusDay=-1
+  doc.layers.splice(idx+1,0,copy);chosen=copy.id;focusDay=-1;$('sameKind').checked=false
  }else if(l.locked)return;
  else if(key==='delete'&&l.id!==l.kind){doc.layers.splice(idx,1);chosen='date';focusDay=-1}
  else if(key==='up'||key==='down'){doc.layers.splice(idx,1);doc.layers.splice(clamp(idx+(key==='up'?1:-1),0,doc.layers.length),0,l)}
- else if(key==='auto'){let q=daily(l)&&focusDay>=0?l.overrides[focusDay]:l;q.auto=true;q.text='';if(l.kind==='fact')delete l.stories[storyKey()]}
- else if(key==='clearDay'){l.overrides[focusDay]=clone(makeLayers(doc.template,isLand()).find(n=>n.kind===l.kind).overrides[focusDay])}
+ else if(key==='auto')editSelection(l,l.kind==='fact'?['stories','auto']:['text','auto'],item=>{
+  const q=daily(item)&&focusDay>=0?item.overrides[focusDay]:item;q.auto=true;q.text='';
+  if(item.kind==='fact')delete item.stories[storyKey()]
+ });
+ else if(key==='clearDay')editSelection(l,[],item=>{item.overrides[focusDay]=clone(makeLayers(doc.template,isLand()).find(n=>n.kind===item.kind).overrides[focusDay])});
  else if(key==='reset'){
-  let def=makeLayers(doc.template,isLand()).find(a=>a.kind===l.kind)||textLayer(l.text);doc.layers[idx]={...def,id,title:l.title}
+  let def=makeLayers(doc.template,isLand()).find(a=>a.kind===l.kind)||textLayer(l.text);
+  if(l.sheetOnly){
+   def.sheetOnly=true;def.visible=l.visible;
+   if(l.kind==='notes'){
+    delete def.items;delete def.overrides;
+    Object.assign(def,{x:l.x,y:l.y,w:l.w,h:l.h})
+   }
+  }
+  doc.layers[idx]={...def,id,title:l.title}
  }
  commit('Слои');selectLayer(chosen,focusDay,highlight,false)
 }
@@ -1898,7 +2743,7 @@ function valsInto(vals){
  }
 }
 const isColor=v=>typeof v==='string'&&/^#[a-f\d]{6}$/i.test(v);
-function validate(data){
+function validate(data,styles=null){
  if(!data||![1,3].includes(data.version)||!data.vals||!Array.isArray(data.colors)||data.colors.length!==5||!data.colors.every(isColor))throw Error('Неверный формат листа. Выберите JSON календаря или серии.');
  if(data.version===1)return;
  if(data.applied&&(!Array.isArray(data.applied)||data.applied.length!==3||!data.applied.every(v=>typeof v==='string')))throw Error('Проверьте формулу в JSON.');
@@ -1910,17 +2755,19 @@ function validate(data){
  if(d.guides!=null&&(!Array.isArray(d.guides)||d.guides.length>200||!d.guides.every(g=>g&&['x','y'].includes(g.axis)&&Number.isFinite(g.at)&&g.at>=0&&g.at<=430)))fail();
  if(d.tonePlan!=null&&!validPlan(d.tonePlan,y))fail();
  if(d.autoColors!=null&&typeof d.autoColors!=='boolean')fail();
- const prototype=Object.assign({},...makeLayers(0,false),{title:'',legacy:false,legacyBase:0,frozen:false,frozenY:false});
+ const prototype=Object.assign({},...makeLayers(0,false),{...stepPads,title:'',sheetOnly:false,textRole:'',dimmed:false,sourceWeek:0,sourceDays:0,legacy:false,legacyBase:0,frozen:false,frozenY:false,pinLeft:false,pinTop:false,dayMarks:{}});
  function validateProps(o){
   if(!o||typeof o!=='object')fail();
   for(let [k,v] of Object.entries(o)){
    if(['items','overrides'].includes(k))continue;
+   if(k==='dayMarks'){if(o.kind!=='mini'||!validDayMarks(v))fail();continue}
    if(k==='stories'){if(!v||typeof v!=='object'||!Object.values(v).every(s=>typeof s==='string'))fail();continue}
    if(!Object.hasOwn(prototype,k)||typeof v!==typeof prototype[k])fail();
    if(typeof v==='number'&&(!Number.isFinite(v)||abs(v)>20000))fail();
    if(typeof v==='string'&&v.length>15000)fail();
-   if(['color','color2','strokeColor','shadowColor','borderColor','depthColor','fill','end','mark','markText'].includes(k)&&!isColor(v))fail();
+   if(paletteFields.includes(k)&&!isColor(v))fail();
    if(k==='markShape'&&!['strip','circle','square','none'].includes(v)||k==='miniDays'&&!['auto','on','off'].includes(v))fail();
+   if(Object.hasOwn(stepPads,k)&&(v<0||v>100))fail();
    if(k==='align'&&!['start','middle','end'].includes(v))fail();
    if(k==='font'&&localName(v)!==v)fail();
    if(k==='lines'&&(v>15||v<0)||k==='depth'&&v>80||k==='cols'&&![1,2,3,4,6,12].includes(v))fail()
@@ -1929,12 +2776,31 @@ function validate(data){
  for(const l of d.layers){
   if(!l||!Object.hasOwn(roleTitle,l.kind)||!/^[a-zA-Z0-9]+$/.test(l.id)||!Number.isFinite(l.x)||!Number.isFinite(l.y)||!l.font)fail();
   validateProps(l);
+  if(l.sheetOnly&&l.id===l.kind)fail();
   if(daily(l)){
    if(!Array.isArray(l.items)||l.items.length!==7||!Array.isArray(l.overrides)||l.overrides.length!==7)fail();
    [...l.items,...l.overrides].forEach(validateProps)
   }
  }
- if(new Set(d.layers.map(l=>l.id)).size!==d.layers.length||!makeLayers(0,false).every(q=>d.layers.some(l=>l.kind===q.kind&&l.id===q.kind)))fail()
+ if(new Set(d.layers.map(l=>l.id)).size!==d.layers.length||!makeLayers(0,false).every(q=>d.layers.some(l=>l.kind===q.kind&&l.id===q.kind)))fail();
+ if(styles!==null){
+  if(!styles||typeof styles!=='object'||Array.isArray(styles)||Object.keys(styles).length>300)fail();
+  const base=makeLayers(0,false);
+  for(const [id,p] of Object.entries(styles)){
+   if(!/^[a-zA-Z0-9]+$/.test(id)||!p||!Object.hasOwn(roleTitle,p.kind)||!p.values||typeof p.values!=='object')fail();
+   const sample=base.find(l=>l.kind===p.kind)||layer('text',0,0,1,1);
+   for(const [k,values] of Object.entries(p.values)){
+    if(['id','kind','title','items','overrides','locked','sheetOnly','textRole','dimmed','sourceWeek','sourceDays'].includes(k)||!Object.hasOwn(prototype,k)||!Array.isArray(values)||values.length!==(daily(sample)?15:1))fail();
+    if(values[0]===null&&Object.hasOwn(sample,k))fail();
+    values.forEach((v,j)=>{
+     if(v===null){if(j>0&&j<=7&&['x','y','w','h'].includes(k))fail();return}
+     if(k==='dayMarks'){if(p.kind!=='mini'||!validDayMarks(v,true))fail();return}
+     if(paletteFields.includes(k)&&typeof v==='string'&&/^@[0-4]$/.test(v))return;
+     validateProps({[k]:v})
+    })
+   }
+  }
+ }
 }
 function restore(data,check=true){
  if(check)validate(data);
@@ -1962,7 +2828,7 @@ function restore(data,check=true){
 }
 function loadState(state){
  const prev=getState();
- try{restore(state);build();highlight=false;focusDay=-1;if(!byId(chosen))chosen='date';refresh()}
+ try{restore(state);build();pickedBlocks=[];highlight=false;focusDay=-1;if(!byId(chosen))chosen='date';refresh()}
  catch(e){restore(prev,false);refresh();throw e}
 }
 function binary64(bytes){let s='';for(let i=0;i<bytes.length;i+=16000)s+=String.fromCharCode(...bytes.subarray(i,i+16000));return btoa(s)}
@@ -1974,9 +2840,15 @@ function historyUI(){$('undo').disabled=cursor<=0&&!pending;$('redo').disabled=c
 function commit(title){
  clearTimeout(later);pending='';
  if(renderBusy)return;
- let state=getState();if(series[doc.sheet])series[doc.sheet]=state;let same=cursor>=0&&JSON.stringify(timeline[cursor].state)===JSON.stringify(state);
+ const state=getState(),changes=takeOtherChanges(),grouped=Object.keys(changes).length>0;
+ if(series[doc.sheet])series[doc.sheet]=state;
+ const last=timeline[cursor],same=last&&!grouped&&JSON.stringify(last.state)===JSON.stringify(state)&&JSON.stringify(last.emptyStyles||{})===JSON.stringify(emptyStyles);
  if(!same){
-  timeline.length=cursor+1;timeline.push({state,title,time:Date.now(),hasCover:!!coverPage(),pinnedCover:!!series[0]});if(timeline.length>80)timeline.shift();
+  const wide=grouped||!pickedBlocks.length&&across()&&JSON.stringify(last?.emptyStyles||{})!==JSON.stringify(emptyStyles);
+  const step={state,hasCover:!!coverPage(),pinnedCover:!!series[0],title:wide?title+' · все листы':title,time:Date.now()};
+  if(grouped)step.changes=changes;
+  if(Object.keys(emptyStyles).length)step.emptyStyles=clone(emptyStyles);
+  timeline.length=cursor+1;timeline.push(step);if(timeline.length>80)timeline.shift();
   cursor=timeline.length-1
  }
  historyUI();queueProject()
@@ -1986,14 +2858,39 @@ function flush(){if(pending)commit(pending)}
 function goHistory(to){
  if(!timeline[to])return;
  try{
-  const prev=getState();loadState(timeline[to].state);
-  if(prev.calendar.sheet!==doc.sheet)drafts[prev.calendar.sheet]=retarget(prev,calendarYear);
-  if(!timeline[to].hasCover){delete series[0];delete drafts[0]}
-  else if(isCover()){
-   if(timeline[to].pinnedCover)series[0]=getState();else delete series[0]
+  const pages=savedPages(),direction=to>cursor?1:-1;
+  pages[doc.sheet]=getState();
+  for(let at=cursor;at!==to;at+=direction){
+   const step=timeline[direction>0?at+1:at];
+   for(const [key,pair] of Object.entries(step.changes||{})){
+    for(const n of pair[2]||[key]){
+     if(!pages[n])continue;
+     const page=clone(pages[n]);
+     applyStyles(page.calendar,pair[direction>0?1:0],page.colors);pages[n]=page
+    }
+   }
+   const target=timeline[at+direction].state;
+   pages[target.calendar.sheet]=target
   }
-  if(series[doc.sheet])series[doc.sheet]=getState();
-  drafts[doc.sheet]=getState();cursor=to;refreshSheetOptions();historyUI();queueProject(true);$('modal').close();status(timeline[to].title+' · '+(to+1)+' / '+timeline.length)}catch(e){status(e.message,true)}
+  const next=timeline[to],styles=clone(next.emptyStyles||{});
+  const keep=(next.state.year??2027)===calendarYear&&next.state.calendar.sheet===doc.sheet&&matches(next.state.calendar,chosen)?.kind===byId(chosen)?.kind;
+  const was={focusDay,highlight,pickedBlocks};
+  validate(next.state,styles);
+  loadState(next.state);
+  emptyStyles=styles;
+  for(const [n,page] of Object.entries(pages))putPage(n,retarget(page,calendarYear));
+  if(!next.hasCover){delete series[0];delete drafts[0]}
+  else if(isCover()){
+   if(next.pinnedCover)series[0]=getState();else delete series[0]
+  }
+  putPage(doc.sheet,getState());
+  if(keep){
+   focusDay=was.focusDay;highlight=was.highlight;
+   if(was.pickedBlocks.every(editableBlock))pickedBlocks=was.pickedBlocks
+  }
+  inspector();syncLayers();render();
+  cursor=to;refreshSheetOptions();historyUI();queueProject(true);$('modal').close();status(next.title+' · '+(to+1)+' / '+timeline.length)
+ }catch(e){status(e.message,true)}
 }
 function historyPane(){
  flush();$('codeInput').value='';$('historyCount').textContent=timeline.length+' / 80';
@@ -2029,12 +2926,18 @@ function changeSheet(s,copy=false,proposed=null){
  s=+s;if(s===doc.sheet||!(s===0?coverPage():WEEKS[s-1]))return;
  if(s===0)backToWeek=doc.sheet;
  flush();drafts[doc.sheet]=getState();
- const auto=doc.autoColors,to=copy?null:proposed||series[s]||drafts[s]||(isCover()?forSheet(weekBase(getState()),s,auto?'season':'repeat'):null);
- if(to){
-  const next=clone(to);next.calendar.autoColors=auto;
+ const fresh=!copy&&!drafts[s]&&!series[s];
+ const auto=doc.autoColors,to=copy?null:proposed||series[s]||drafts[s];
+ if(to||!copy&&(isCover()||Object.keys(emptyStyles).length)){
+  const next=to?clone(to):forSheet(weekBase(getState()),s,auto?'season':'repeat');next.calendar.autoColors=auto;
   next.calendar.tonePlan=clone(doc.tonePlan);
   loadState(next)
- }else{doc.sheet=s;if(auto)seasonal();highlight=false;focusDay=-1;refresh()}
+ }else{
+  doc.sheet=s;
+  if(fresh){doc.layers=doc.layers.filter(l=>!l.sheetOnly);if(!byId(chosen))chosen='date'}
+  if(auto)seasonal();pickedBlocks=[];highlight=false;focusDay=-1;refresh()
+ }
+ inheritedText=new WeakSet(fresh?doc.layers.filter(l=>l.kind==='text'):[])
  commit(pageName(s))
 }
 function projectPane(){
@@ -2054,7 +2957,9 @@ function seriesState(){
   if(+n>WEEKS.length)continue;
   sheets[n]={...s,year:calendarYear,calendar:{...s.calendar,autoColors:doc.autoColors,tonePlan:doc.tonePlan}}
  }
- return {version:3,format:'Calendar-series',year:calendarYear,active,sheets,selected:currentPins()}
+ const data={version:3,format:'Calendar-series',year:calendarYear,active,sheets,selected:currentPins()}
+ if(Object.keys(emptyStyles).length)data.emptyStyles=clone(emptyStyles);
+ return data
 }
 function paletteData(){
  return {format:'Calendar-palettes',version:1,year:calendarYear,
@@ -2076,7 +2981,7 @@ function restoreSeries(data,resume=false){
  const pages={};
  const y=data.year??data.active?.year??2027;
  if(!validYear(y)||!data.sheets||!data.active?.calendar||Object.keys(data.sheets).length>sheetCount(y)+1||(data.active.year??2027)!==y)throw Error('Не удалось прочитать серию.');
- validate(data.active);
+ validate(data.active,data.emptyStyles??null);
  for(const [n,state] of Object.entries(data.sheets)){
   if(state?.version!==3)throw Error('Неверный формат листа в серии.');
   validate(state);
@@ -2090,6 +2995,8 @@ function restoreSeries(data,resume=false){
  }else loadState(data.active);
  pages[doc.sheet]=getState();drafts=pages;
  series=Object.fromEntries(data.selected.map(n=>[n,pages[n]]));
+ emptyStyles=clone(data.emptyStyles||{});otherBefore.clear();pickedDates.clear();
+ $('allSheets').checked=$('sameKind').checked=false;
 }
 function loadProject(data){
  if(data.format==='Calendar-palettes'){loadPalette(data);return}
@@ -2197,7 +3104,7 @@ async function runBatch(){
    await new Promise(resolve=>setTimeout(resolve,12));
    if(n===0)restore(cover,false);
    else if(board)restore(board.get(n),false);
-   else{restore(series[n]||base,false);doc.sheet=n;if(base.calendar.autoColors&&!series[n]&&n!==base.calendar.sheet)seasonal(n)}
+   else restore(series[n]||(n===base.calendar.sheet?base:forSheet(base,n,base.calendar.autoColors?'season':'repeat')),false);
    const blob=await exportBlob(fmt,part,paper,outlines,bleed);
    const name=pad(n)+'-'+fileTitle(part+(bleed?'-bleed5':''))+(fmt==='svg'?'.svg':'-'+fmt+'.png');
    const entry=fmt==='svg'?new fflate.ZipDeflate(name,{level:3}):new fflate.ZipPassThrough(name);
@@ -2378,15 +3285,21 @@ function setHelp(){
  if(!sel){$('help').textContent='Тяните от линейки для направляющей · Пунктир сверху — пружина 10 мм';return}
  const near=coilOn()&&frames.some(({l})=>l.kind!=='band'&&l.y+min(0,l.w*sin(l.angle*PI/180))+min(0,l.h*cos(l.angle*PI/180))<BIND_MM/MM_PER_UNIT-.01);
  $('help').classList.toggle('error',near);
- $('help').textContent=near?'Текст попадает в зону пружины · 10 мм':byId(chosen)?.kind==='band'?'Потяните за угол или сторону, чтобы изменить полосу':'Угол масштабирует текст · Сторона меняет рамку · Shift + угол меняет только рамку'
+ $('help').textContent=near?'Текст попадает в зону пружины · 10 мм':
+  pickedBlocks.length?'Выбрано · '+pickedBlocks.length+'   /   Shift + клик меняет выделение · ⌘C копирует · Esc снимает':
+  byId(chosen)?.kind==='band'?'Потяните за угол или сторону, чтобы изменить полосу':
+  'Shift + клик добавляет объект · Угол масштабирует текст · Сторона меняет рамку'
 }
 function drawFrames(){
+ $('copyBlocks').disabled=!highlight||!frames.some(({l,i})=>editableBlock({id:l.id,i}));
+ $('pasteBlocks').disabled=!blockClipboard;
  const k=mmPx*MM_PER_UNIT;
+ $('selection').classList.toggle('multiple',!!pickedBlocks.length);
  $('selection').innerHTML=highlight&&!viewing()?frames.map(({l,i})=>{
   const w=l.w*k,h=l.h*k;
   const small=min(w,h)<22;
   const sides=['nw','ne','se','sw',...(w>34?['n','s']:[]),...(h>34?['e','w']:[])];
-  const grips=l.locked?'':sides.map(dir=>{
+  const grips=pickedBlocks.length||l.locked||l.id!==chosen?'':sides.map(dir=>{
    const dx=dir.includes('w')?0:dir.includes('e')?1:.5,dy=dir.includes('n')?0:dir.includes('s')?1:.5;
    const cursor=['ew','nwse','ns','nesw'][mod(round((atan2(dy-.5,dx-.5)*180/PI+l.angle)/45),4)];
    const title=dir.length===2&&!['band','notes'].includes(l.kind)?'Масштабировать · Shift меняет только рамку':'Изменить размер рамки';
@@ -2397,12 +3310,13 @@ function drawFrames(){
  $('help').classList.remove('error');setHelp();syncFitHint()
 }
 function syncFitHint(){
+ if(pickedBlocks.length)return;
  const note=$('sizeHint'),raw=byId(chosen);
  if(raw&&(!daily(raw)||focusDay>=0)&&!resizeDrag&&!drag){
   const q=layerFrame(raw,focusDay);
   for(const key of ['w','h','x','y']){
    const input=$('inspector').querySelector('[data-k="'+key+'"]');
-   if(input&&input!==document.activeElement&&Number.isFinite(q[key]))input.value=num(q[key])
+   if(input&&!input.hasAttribute('data-mixed')&&input!==document.activeElement&&Number.isFinite(q[key]))input.value=num(q[key])
   }
  }
  if(!note||!raw||!doc.visible||!raw.visible||['notes','band'].includes(raw.kind)){if(note)note.textContent='';return}
@@ -2413,21 +3327,59 @@ function syncFitHint(){
  }).filter(n=>n!=null);
  note.textContent=sizes.length?'Автоподгонка · '+(sizes.length>1?'от ':'')+num(min(...sizes))+' на листе':''
 }
+// Preview the gesture on the open sheet. Commit the whole selection once.
+function beginGesture(ref){
+ return {ref,before:clone(doc.layers),offsets:flow,day:focusDay,multi:sameType(),all:across()}
+}
+function gesture(d,finish=false,cancel=false){
+ doc.layers=clone(d.before);flow=d.offsets;
+ if(cancel)return;
+ const placement=d.resize?null:footerPlacement(d.ref,d);
+ const change=placement?.apply||(d.resize?l=>resizeBlocks(l,d):l=>moveBlocks(l,d));
+ if(finish)editSelection(d.ref,placement?.keys||[],change,{multi:d.multi,all:d.all,linkedIds:placement?.ids,needFlow:daily(d.ref)&&(d.day>=0||d.resize)});
+ else for(const l of doc.layers)if(!l.locked&&inSelection(l,d.ref,d.multi))change(l)
+}
 function resizeStart(e){
+ // At fit-to-page scale a handle can overlap the next weekday.
+ if(e.shiftKey){
+  const item=document.elementsFromPoint(e.clientX,e.clientY).find(el=>el.closest('#art [data-id]'));
+  const under=item?.closest('[data-id]');
+  if(under&&(under.dataset.id!==chosen||+under.dataset.day!==+e.target.parentElement.dataset.index))return dragStart(e,item)
+ }
  const grip=e.target.closest('[data-resize]');if(!grip||e.button!==0||renderBusy||resizeDrag||guideDrag||drag)return;
  const i=+grip.parentElement.dataset.index,raw=byId(chosen);
  if(!raw||raw.locked)return;
  e.preventDefault();e.stopPropagation();if(document.activeElement.matches('input,textarea,select'))document.activeElement.blur();flush();
  const l=layerFrame(raw,i),a=l.angle*PI/180,dir=grip.dataset.resize;
  const u=dir.includes('w')?-1:dir.includes('e')?1:0,v=dir.includes('n')?-1:dir.includes('s')?1:0;
- const dst=i<0?raw:raw.overrides[i];
- resizeDrag={raw,i,dst,l:{...l},original:{...dst},u,v,c:cos(a),s:sin(a),pointer:e.pointerId,x:e.clientX,y:e.clientY,k:1/(mmPx*MM_PER_UNIT),moved:false};
- $('selection').setPointerCapture(e.pointerId);
- if(i!==focusDay){focusDay=i;inspector();drawFrames()}
+ resizeDrag={gripIndex:i,...beginGesture(raw),resize:true,l:{...l},u,v,c:cos(a),s:sin(a),pointer:e.pointerId,x:e.clientX,y:e.clientY,k:1/(mmPx*MM_PER_UNIT),moved:false};
+ $('selection').setPointerCapture(e.pointerId)
+}
+function resizeBlocks(raw,d){
+ const {u,v,scaleText,day}=d;
+ const indices=daily(raw)&&day<0?[0,1,2,3,4,5,6]:[day];
+ for(const i of indices){
+  const l=layerFrame(raw,i),dst=i<0?raw:raw.overrides[i],a=l.angle*PI/180,c=cos(a),s=sin(a);
+  const scale=scaleText?clamp(d.scale,max(1/l.size,2/l.w,2/l.h),min(19990/l.size,19990/l.w,19990/l.h)):1;
+  const w=num(clamp(scaleText?l.w*scale:l.w+d.dw,1,19990)),h=num(clamp(scaleText?l.h*scale:l.h+d.dh,1,19990));
+  const x=u<0?l.w-w:0,y=v<0?l.h-h:0;
+  const next={w,h};
+  if(i<0||x||y||day>=0){
+   next.x=num(l.x+x*c-y*s-(i<0?0:raw.x));next.y=num(l.y+x*s+y*c-(i<0?0:raw.y))
+  }
+  if(l.kind!=='band'&&l.kind!=='notes'){
+   if(scaleText)for(const key of ['size','track','padX','padY','offsetX','offsetY','depth','stroke','border','shadow']){
+    next[key]=num(clamp(l[key]*scale,-19990,key==='depth'?80:19990))
+   }
+   if(!l.fit)next.freeFrame=!scaleText||!!l.freeFrame
+  }
+  if(l.autoPlate)next.autoPlate=false;
+  raw.legacy=false;Object.assign(dst,next)
+ }
 }
 function resizeMove(e){
  const d=resizeDrag;if(!d||d.pointer!==e.pointerId)return;
- const {u,v,c,s,l,raw,i,dst,k}=d,dx=(e.clientX-d.x)*k,dy=(e.clientY-d.y)*k;
+ const {u,v,c,s,l,k}=d,dx=(e.clientX-d.x)*k,dy=(e.clientY-d.y)*k;
  if(!d.moved&&hypot(dx,dy)<k*1.25)return;
  d.moved=true;
  let dw=u*(dx*c+dy*s),dh=v*(dy*c-dx*s);
@@ -2440,30 +3392,20 @@ function resizeMove(e){
   if(u)dw+=u*(attraction('x',[l.x+(u>0?l.w+dw:-dw)])||0);
   if(v)dh+=v*(attraction('y',[l.y+(v>0?l.h+dh:-dh)])||0)
  }
+ Object.assign(d,{dw,dh,scaleText,scale});gesture(d);
  const w=num(clamp(l.w+dw,1,19990)),h=num(clamp(l.h+dh,1,19990));
- const x=u<0?l.w-w:0,y=v<0?l.h-h:0;
- const next={x:num(l.x+x*c-y*s-(i<0?0:raw.x)),y:num(l.y+x*s+y*c-(i<0?0:raw.y)),w,h};
- if(l.kind!=='band'&&l.kind!=='notes'){
-  for(const key of ['size','track','padX','padY','offsetX','offsetY','depth','stroke','border','shadow']){
-   if(scaleText)next[key]=num(clamp(l[key]*scale,-19990,key==='depth'?80:19990));
-   else if(Object.hasOwn(d.original,key))next[key]=d.original[key];else delete dst[key]
-  }
-  if(!l.fit)next.freeFrame=!scaleText||!!l.freeFrame
- }
- if(l.autoPlate)next.autoPlate=false;
- raw.legacy=false;Object.assign(dst,next);
- measureTag(e,num(w*.3)+' × '+num(h*.3)+' мм'+(scaleText?'  ·  '+next.size:''));
+ measureTag(e,num(w*.3)+' × '+num(h*.3)+' мм'+(scaleText?'  ·  '+num(l.size*scale):''));
  schedule()
 }
 function resizeEnd(e){
  const d=resizeDrag;if(!d||e.pointerId!==d.pointer)return;
  resizeDrag=null;measureTag(null,'');
+ if(!d.moved&&e.type==='pointerup'&&e.shiftKey){
+  setPickedBlocks(previewPicks().filter(q=>q.id!==chosen||q.i!==d.gripIndex));return
+ }
  if(d.moved){
-  if(e.type==='pointercancel'){
-   for(const k in d.dst)if(!Object.hasOwn(d.original,k))delete d.dst[k];
-   Object.assign(d.dst,d.original)
-  }
-  render();inspector();if(e.type!=='pointercancel')commit('Размер · '+titleFor(d.raw))
+  gesture(d,true,e.type==='pointercancel');
+  render();inspector();if(e.type!=='pointercancel')commit('Размер · '+titleFor(d.ref))
  }
 }
 function initLayout(){
@@ -2686,9 +3628,9 @@ function initTones(){
  }
 }
 
-// A snapshot is rendered synchronously with a separate set of field values.
-// No live controls, editor history, selection or saved pages are touched.
-function sheetSVG(page){
+// Both previews and multi-sheet edits use the target week, formula and layout.
+// The visible controls and render caches belong to the active sheet only.
+function withSheet(page,run){
  const before={doc,colors,flow,geometry,fieldSample,cache,lastFormula,privateRender,usedFormula,custom:{...custom}};
  try{
   scratchControls=Object.create(null);
@@ -2699,16 +3641,23 @@ function sheetSVG(page){
    if(page.applied)[$('customKind').value,$('expr1').value,$('expr2').value]=page.applied;
    applyCustom(true)
   }
-  return build('poster',!page.vals.transparent,false,false,false).svg
+  const second=$('mix').value;
+  lastFormula=model().expr+(second==='none'?'':' | '+catalog[+second].expr);
+  return run()
  }finally{
   scratchControls=null;
   ({doc,colors,flow,geometry,fieldSample,cache,lastFormula,privateRender,usedFormula}=before);
   Object.assign(custom,before.custom)
  }
 }
+function sheetSVG(page){
+ return withSheet(page,()=>build('poster',!page.vals.transparent,false,false,false).svg)
+}
 function forSheet(snapshot,n,mode){
  const next=clone(snapshot);next.calendar.sheet=n;
+ if(n!==snapshot.calendar.sheet)next.calendar.layers=next.calendar.layers.filter(l=>!l.sheetOnly);
  if(mode==='season')next.colors=weekColors[n-1].slice();
+ applyStyles(next.calendar,emptyStyles,mode==='editing'?null:next.colors);
  return next
 }
 function planEntries(active,mode){
@@ -2958,14 +3907,17 @@ function applyTemplate(t,graphics=$('withArt').checked,record=true){
   if(!dest){doc.layers.push(l);continue}
   if(l.locked){doc.layers[at]=l;continue}
   if(l.kind==='fact')dest.stories=clone(l.stories);
-  if(l.kind==='mini')for(const k of ['showTitle','markShape','miniDays'])dest[k]=l[k];
+  if(l.kind==='mini'){
+   for(const k of ['showTitle','markShape','miniDays'])dest[k]=l[k];
+   if(l.dayMarks)dest.dayMarks=clone(l.dayMarks)
+  }
   if(l.kind==='day'){
    dest.days=l.days;
    for(let i=0;i<7;i++)for(let k of ['days','visible','text','auto'])if(k in l.overrides[i])dest.overrides[i][k]=l.overrides[i][k]
   }
   if(!l.auto){dest.text=l.text;dest.auto=false}
  }
- focusDay=-1;highlight=false;refresh();if(record)commit('Шаблон «'+templates[t]+'»')
+ focusDay=-1;pickedBlocks=[];highlight=false;refresh();if(record)commit('Шаблон «'+templates[t]+'»')
 }
 function randomize(all){
  flush();
@@ -2976,7 +3928,7 @@ function randomize(all){
   if(catalog[i].kind==='curve'&&R()<.45)style=['contour','ribbon','mesh','modules'][floor(R()*4)];
   $('style').value=style;palIndex=floor(R()*palettes.length);colors=palettes[palIndex].slice(1);if(doc.autoColors)seasonal();else syncColors()
  }
- $('seed').value=seed;$('phase').value=(R()*6.28).toFixed(2);highlight=false;refresh();commit(all?'Случайная композиция':'Вариант')
+ $('seed').value=seed;$('phase').value=(R()*6.28).toFixed(2);pickedBlocks=[];highlight=false;refresh();commit(all?'Случайная композиция':'Вариант')
 }
 function copyText(text,message){
  const fallback=()=>{let ta=document.createElement('textarea');ta.value=text;($('modal').open?$('modal'):document.body).append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();status(ok?message:'Выделите текст и скопируйте вручную.',!ok)};
@@ -2988,7 +3940,7 @@ async function registerFont(data,fallback){
  const name=localName(raw).trim();
  if(!name||inFile(name)&&!ownFonts.has(name))throw Error('Гарнитура уже встроена или не имеет имени.');
  const f=new FontFace(name,data);await f.load();document.fonts.add(f);
- previewFonts++;thumbPool.clear();ownFonts.set(name,true);installed.add(name);embedded[name+'|Regular']=binary64(new Uint8Array(data));parsed.set(name+'|Regular',font);widths.clear();
+ previewFonts++;thumbPool.clear();ownFonts.set(name,true);installed.add(name);embedded[name+'|Regular']=binary64(new Uint8Array(data));parsed.set(name+'|Regular',font);metricCache.clear();
  return name
 }
 function loadFont(){
@@ -3000,59 +3952,100 @@ function loadFont(){
  }).catch(e=>status(e.message,true)).finally(()=>$('fontFile').value='')
 }
 
-function dragStart(e){
- if(e.button!==0||renderBusy||resizeDrag||guideDrag)return;flush();e.preventDefault();if(document.activeElement.matches('input,textarea,select'))document.activeElement.blur();
- const node=e.target.closest('[data-id]'),id=node?.dataset.id,i=node?+node.dataset.day:-1;
+function dragStart(e,targetNode=e.target){
+ if(e.button!==0||renderBusy||resizeDrag||guideDrag||drag)return;
+ flush();e.preventDefault();if(document.activeElement.matches('input,textarea,select'))document.activeElement.blur();
+ const node=targetNode.closest('[data-id]'),id=node?.dataset.id,i=node?+node.dataset.day:-1;
  const art=$('art'),scale=1/(mmPx*MM_PER_UNIT);
- let objects=[];
+ const miniDate=targetNode.closest('[data-mini-date]')?.dataset.miniDate;
+ // Shift on a cell within a selected mini calendar keeps its date picker.
+ const adding=e.shiftKey&&!!node&&!(miniDate&&!pickedBlocks.length&&(!highlight||chosen===id));
+ let removeOnClick=null;
+ if(adding){
+  if(byId(id).locked){status('Слой заблокирован');return}
+  const before=previewPicks(),rest=before.filter(q=>q.id!==id||q.i!==i);
+  if(rest.length!==before.length)removeOnClick=rest;
+  else setPickedBlocks([...before,{id,i}])
+ }
+ if(node&&pickedBlock(id,i)){
+  const raw=byId(id),box=layerFrame(raw,i);
+  drag={blocks:true,before:clone(doc.layers),hit:{raw,i,left:box.x,top:box.y},
+   adding,removeOnClick,x:e.clientX,y:e.clientY,scale,pointer:e.pointerId,moved:false};
+  art.setPointerCapture(e.pointerId);return
+ }
+ let target={};
  if(node){
-  const l=byId(id);selectLayer(id,i);
+  const l=byId(id);
+  const group=highlight&&selectedLayer(l)&&(focusDay<0||focusDay===i)&&(sameType()||daily(l)&&focusDay<0);
+  // A click selects just the hit block. A drag inside an existing group moves it.
+  if(!group)selectLayer(id,i);
   if(l.locked)return;
-  const ids=groupFor(id,e.altKey);
-  for(let key of ids){
-   const raw=byId(key);if(!raw||raw.locked)continue;
-   const o=resolved(raw,i),box=layerFrame(raw,i);objects.push({raw,x:o.x,y:o.y,i,left:box.x,top:box.y})
-  }
- }else{highlight=false;render()}
- drag={x:e.clientX,y:e.clientY,scale,objects,sx:V('shiftX'),sy:V('shiftY'),moved:false,art:!node};art.setPointerCapture(e.pointerId)
+  const box=layerFrame(l,i);
+  target={...beginGesture(byId(chosen)),solo:e.altKey,hit:{raw:l,i,left:box.x,top:box.y},group,miniDate:adding?null:miniDate,addDate:e.shiftKey}
+ }else{clearPosterSelection()}
+ drag={...target,x:e.clientX,y:e.clientY,scale,sx:V('shiftX'),sy:V('shiftY'),moved:false,art:!node,pointer:e.pointerId,removeOnClick};art.setPointerCapture(e.pointerId)
 }
-function moveObject({raw,x,y,i},dx,dy){
- const o=i<0?raw:raw.overrides[i];o.x=num(x+dx-(i<0?0:raw.x));o.y=num(y+dy-(i<0?0:raw.y));raw.legacy=false
+function moveBlocks(l,{day,solo,dx,dy}){
+ const group=groupFor(l.id,solo).map(byId).filter(q=>q&&!q.locked);
+ const positions=group.map(q=>resolved(q,day));
+ group.forEach((raw,j)=>{
+  const o=day<0?raw:raw.overrides[day],{x,y}=positions[j];
+  o.x=num(x+dx-(day<0?0:raw.x));o.y=num(y+dy-(day<0?0:raw.y));raw.legacy=false
+ })
 }
 function dragMove(e){
- if(!drag)return;
+ if(!drag||e.pointerId!==drag.pointer)return;
  const d=drag,dx=(e.clientX-d.x)*d.scale,dy=(e.clientY-d.y)*d.scale;
- if(!d.moved&&hypot(dx,dy)<2)return;d.moved=true;
- if(d.art){
+ if(!d.moved&&hypot(dx,dy)<(d.blocks?3*d.scale:2))return;d.moved=true;
+ if(d.blocks)moveBlockGesture(d,dx,dy,e.shiftKey);
+ else if(d.art){
   $('shiftX').value=clamp(round(d.sx+dx/(isLand()?14.33333:10)),-80,80);$('shiftY').value=clamp(round(d.sy+dy/(isLand()?10:14.33333)),-80,80)
  }else{
-  const a=d.objects[0];const [mx,my]=shiftForGuide(a,dx,dy,e.shiftKey);
-  for(const entry of d.objects)moveObject(entry,mx,my)
+  [d.dx,d.dy]=shiftForGuide(d.hit,dx,dy,e.shiftKey);
+  gesture(d)
  }
  schedule()
 }
-function dragEnd(){
- if(!drag)return;let d=drag;drag=null;
- if(d.moved){render();commit(d.art?'Сдвиг графики':'Перемещение');inspector()}
- else if(!d.art&&!document.body.classList.contains('folded')&&window.innerWidth<966)$('right').scrollIntoView({block:'start',behavior:'smooth'})
+function dragEnd(e){
+ if(!drag||e.pointerId!==drag.pointer)return;
+ const d=drag;drag=null;
+ if(d.blocks)return finishBlockGesture(d,e.type==='pointercancel');
+ if(!d.moved&&d.removeOnClick&&e.type!=='pointercancel')return setPickedBlocks(d.removeOnClick);
+ if(d.moved){
+  if(!d.art)gesture(d,true,e.type==='pointercancel');
+  render();commit(d.art?'Сдвиг графики':'Перемещение');inspector()
+ }else if(!d.art){
+  if(d.group)selectLayer(d.hit.raw.id,d.hit.i);
+  if(d.miniDate&&e.type!=='pointercancel')pickMiniDate(d.miniDate,d.addDate,true);
+  if(!e.shiftKey&&!document.body.classList.contains('folded')&&window.innerWidth<966)$('right').scrollIntoView({block:'start',behavior:'smooth'})
+ }
 }
 function keypress(e){
+ if(e.key==='Escape'&&pickedBlocks.length&&!drag&&!$('modal').open&&e.target.closest?.('.blockEdit')){
+  e.preventDefault();clearPosterSelection();return
+ }
  if($('welcome').open)return;
- if(resizeDrag||guideDrag||drag||$('modal').open||renderBusy||e.target.matches('input,textarea,select'))return;
+ if(resizeDrag||guideDrag||drag||$('modal').open||renderBusy)return;
+ if(blockShortcut(e))return;
+ if(e.target.matches('input:not(#allSheets,#linkStrip,#sameKind,#ownPalette),textarea,select'))return;
  const mod=e.ctrlKey||e.metaKey;
  if(mod&&e.code==='KeyZ'){e.preventDefault();flush();goHistory(cursor+(e.shiftKey?1:-1));return}
  if(mod&&e.code==='KeyS'){e.preventDefault();$('save').click();return}
  if(!mod&&e.code==='KeyF'||e.key==='Escape'&&document.body.classList.contains('view')){$('full').click();return}
- if(e.key==='Escape'){highlight=false;render()}
+ if(e.key==='Escape'){flush();clearPosterSelection();return}
  if(!highlight||!e.key.startsWith('Arrow'))return;
  let l=byId(chosen);if(!l||l.locked)return;e.preventDefault();
  const dist=(e.shiftKey?10:1),dx=({ArrowLeft:-1,ArrowRight:1}[e.key]||0)*dist,dy=({ArrowUp:-1,ArrowDown:1}[e.key]||0)*dist;
- const ids=groupFor(chosen,e.altKey);
- for(let id of ids){const raw=byId(id);if(raw.locked)continue;const q=resolved(raw,focusDay);moveObject({raw,i:focusDay,x:q.x,y:q.y},dx,dy)}
+ if(pickedBlocks.length){
+  editPages(()=>movePickedBlocks(dx,dy));
+  schedule();defer('Перемещение · '+pickedBlocks.length);return
+ }
+ const placement=footerPlacement(l,{dx,dy,solo:e.altKey});
+ editSelection(l,placement?.keys||[],placement?.apply||(raw=>moveBlocks(raw,{day:focusDay,solo:e.altKey,dx,dy})),{linkedIds:placement?.ids,needFlow:daily(l)&&focusDay>=0});
  inspector();schedule();defer('Перемещение')
 }
 function initControls(){
- initLayout();
+ initLayout();initScope();
  document.querySelectorAll('[data-icon]').forEach(b=>{if(!b.textContent.trim()&&!b.children.length)b.classList.add('iconOnly');b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon));if(b.title)b.setAttribute('aria-label',b.title)});
  rangeInit();options();paletteUI();usedFormula=formInput();
  for(let [label,modelName,style,pi,settings] of looks){
@@ -3077,10 +4070,16 @@ function initControls(){
  $('name').onclick=()=>{switchTab('graphics');$('preset').scrollIntoView({block:'nearest'});$('preset').focus()};
  $('sheet').onchange=e=>changeSheet(+e.target.value);
  $('prev').onclick=()=>changeSheet(doc.sheet-1);$('next').onclick=()=>changeSheet(doc.sheet+1);
- $('quickDay').onchange=e=>{highlight=false;setDayLabel(e.target.checked?byId('day').days:'off');if(e.target.checked)selectLayer('day',-1,false)};
- $('quickNotes').onchange=e=>{byId('notes').visible=e.target.checked;syncLayers();highlight=false;inspector();render();commit('Поля для записей')};
- $('quickWeek').onchange=e=>{byId('week').visible=e.target.checked;syncLayers();highlight=false;inspector();render();commit('Номер недели')};
- $('quickMini').onchange=e=>{byId('mini').visible=e.target.checked;syncLayers();render();commit('Календарь месяца')};
+ $('quickDay').onchange=e=>{
+  pickedBlocks=[];highlight=false;
+  if(across())toggleLayer(byId('day'),e.target.checked);
+  else setDayLabel(e.target.checked?byId('day').days:'off');
+  if(e.target.checked)selectLayer('day',-1,across())
+ };
+ for(const [id,kind] of [['quickNotes','notes'],['quickWeek','week'],['quickMini','mini']])$(id).onchange=e=>{
+  if(kind!=='mini'||pickedBlocks.length){pickedBlocks=[];highlight=false}
+  toggleLayer(byId(kind),e.target.checked)
+ };
  $('bandLink').onclick=()=>{revealInspector();selectLayer('band')};
  $('datePick').onclick=$('cSettings').onclick=()=>{$('calOptions').hidden=!$('calOptions').hidden};
  $('goDate').onchange=e=>{
@@ -3091,36 +4090,65 @@ function initControls(){
  for(const k of ['adjacent','follow','linked','strength'])$(k).oninput=e=>{doc[k]=e.target.type==='checkbox'?e.target.checked:k==='strength'?+e.target.value:e.target.value;schedule();defer('Неделя')};
  $('orient').onclick=()=>{$('orientation').value=isLand()?'portrait':'landscape';$('orientation').onchange()};
  $('orientation').onchange=()=>{if(pending){let dest=$('orientation').value;$('orientation').value=lastLand?'landscape':'portrait';flush();$('orientation').value=dest}changeOrientation(!isLand());zoom=1;refresh();commit('Формат')};
- $('toggleType').onclick=()=>{doc.visible=!doc.visible;highlight=false;refresh();commit('Видимость календаря')};
+ $('toggleType').onclick=()=>{doc.visible=!doc.visible;pickedBlocks=[];highlight=false;refresh();commit('Видимость календаря')};
  $('grid').onclick=()=>{snap=showGrid=!showGrid;$('grid').classList.toggle('on',snap);$('art').classList.toggle('grid',snap);status(snap?'Сетка 6 мм · Shift отключает привязку':'Сетка отключена')};
  $('less').onclick=()=>changeZoom(zoom-.25);$('more').onclick=()=>changeZoom(zoom+.25);$('fit').onclick=()=>changeZoom(1);
  $('leaveView').onclick=()=>$('full').click();
- $('full').onclick=()=>{document.body.classList.toggle('view');highlight=false;render();changeZoom(1)};
+ $('full').onclick=()=>{document.body.classList.toggle('view');clearPosterSelection();changeZoom(1)};
+ $('copyBlocks').onclick=copyBlocks;$('pasteBlocks').onclick=pasteBlocks;
  $('addText').onclick=()=>{revealInspector();flush();let t=textLayer();doc.layers.push(t);doc.visible=true;syncWeek();selectLayer(t.id);commit('Добавлен текст');$('inspector').querySelector('textarea')?.select()};
  $('layerList').onclick=e=>{const b=e.target.closest('button');if(b){if(b.dataset.do==='select')revealInspector();flush();layerAction(b.dataset.do,b.closest('[data-layer]').dataset.layer);if(b.dataset.do==='select'&&innerWidth<966)$('right').scrollIntoView({block:'start',behavior:'smooth'})}};
  $('layerActions').onclick=e=>{let b=e.target.closest('button');if(b){flush();layerAction(b.dataset.do)}};
  $('inspector').onclick=e=>{
   let b=e.target.closest('button');if(!b)return;flush();
+  if(b.dataset.unpick!=null)return setPickedBlocks(pickedBlocks.filter((_,j)=>j!==+b.dataset.unpick));
+  if(b.dataset.blockSlot!=null){
+   tintBlocks(colors[+b.dataset.blockSlot]);commit('Общий цвет');return
+  }
   if(b.dataset.do==='coverText'){$('addText').click();return}
   if(b.dataset.do==='coverArt'){switchTab('graphics');return}
-  if(b.dataset.i!=null)selectLayer(chosen,+b.dataset.i,true,false);
+  if(b.dataset.pickDate)return pickMiniDate(b.dataset.pickDate);
+  if(b.dataset.miniAction)return dateAction(b.dataset.miniAction);
+  if(b.hasAttribute('data-slot')){
+   const slot=+b.dataset.slot,k=b.parentElement.dataset.color;
+   editProp(k,colors[slot],slot);render();inspector();commit(titleFor(byId(chosen)))
+  }
   else if(b.dataset.do)layerAction(b.dataset.do)
  };
  $('inspector').oninput=e=>{
+  if(e.target.id==='blockColor'){tintBlocks(e.target.value);return}
   let a=e.target,k=a.dataset.k;
   if(!k||a.tagName==='SELECT'||a.type==='checkbox'||a.type==='number'&&(a.value===''||a.validity.rangeUnderflow||a.validity.rangeOverflow))return;
-  if(a.type==='color')a.nextElementSibling.value=a.value;
+  delete a.dataset.mixed;
+  if(a.type==='color'){a.nextElementSibling.value=a.value;delete a.nextElementSibling.dataset.mixed;syncSamples()}
   editProp(k,a.type==='number'?+a.value:a.value)
  };
  $('inspector').onchange=e=>{
+  if(e.target.id==='blockHex'||e.target.id==='blockColor'){
+   let hex=e.target.value.trim();
+   if(!hex.startsWith('#'))hex='#'+hex;
+   if(!isColor(hex)){blockInspector();status('Укажите HEX из шести цифр.',true);return}
+   tintBlocks(hex);commit('Общий цвет');return
+  }
   let a=e.target,k=a.dataset.k;
-  if(a.id==='dayMode'){setDayLabel(a.value,focusDay);return}if(a.id==='linkStrip'){doc.joinFooter=a.checked;commit('Группировка полосы');return}if(a.dataset.hex){let s=a.value.trim();if(s[0]!=='#')s='#'+s;if(isColor(s)){editProp(a.dataset.hex,s);a.previousElementSibling.value=s}else{a.value=a.previousElementSibling.value;status('Укажите HEX из шести цифр.',true)}return}
+  if(a.id==='dayMode'){setDayLabel(a.value,focusDay);return}
+  if(a.id==='linkStrip'){doc.joinFooter=a.checked;commit('Группировка полосы');return}
+  if(a.dataset.hex){
+   let s=a.value.trim();if(s[0]!=='#')s='#'+s;
+   if(isColor(s)){
+    editProp(a.dataset.hex,s);a.previousElementSibling.value=a.value=s;
+    delete a.dataset.mixed;syncSamples();commit(titleFor(byId(chosen)));
+    if(Object.hasOwn(dayFields,a.dataset.hex))inspector()
+   }else{a.value=a.hasAttribute('data-mixed')?'':a.previousElementSibling.value;status('Укажите HEX из шести цифр.',true)}
+   return
+  }
   if(!k)return;
   if(k==='caption'){
    let s=a.closest('details')?.querySelector('small');if(s)s.textContent='Свой текст'
   }
-  if(a.type==='number'){let v=clamp(+a.value,+a.min,+a.max);if(['lines','cols'].includes(k))v=round(v);a.value=v;editProp(k,v)}
+  if(a.type==='number'){if(a.value===''&&a.hasAttribute('data-mixed'))return;let v=clamp(+a.value,+a.min,+a.max);if(['lines','cols'].includes(k))v=round(v);a.value=v;editProp(k,v)}
   else if(a.tagName==='SELECT'||a.type==='checkbox'){editProp(k,a.type==='checkbox'?a.checked:k==='cols'?+a.value:a.value);render();inspector()}
+  else if(a.type==='color'&&Object.hasOwn(dayFields,k))inspector();
   commit(titleFor(byId(chosen)))
  };
  $('fontBtn').onclick=()=>$('fontFile').click();$('fontFile').onchange=loadFont;
